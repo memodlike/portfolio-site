@@ -685,56 +685,6 @@
       flex-shrink: 0;
     }
 
-    /* Program preparation and optional banner */
-    .program-prep-banner {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-top: 20px;
-      padding: 10px 16px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      font-size: 13px;
-      line-height: 1.4;
-      color: var(--ink);
-      flex-wrap: wrap;
-    }
-    .prep-banner-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .prep-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 4px;
-      background: var(--mist);
-      border: 1px solid var(--line);
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-    }
-    .prep-title {
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .prep-status {
-      font-size: 12px;
-      color: var(--forest);
-      font-weight: 600;
-    }
-    .prep-status.is-optional {
-      color: var(--muted);
-    }
-    .prep-banner-divider {
-      width: 1px;
-      height: 20px;
-      background: var(--line);
-    }
-
     /* RFM M-score selector */
     .rfm-m-selector-bar {
       display: flex;
@@ -801,14 +751,6 @@
       }
       .week-row-solutions {
         flex-wrap: wrap;
-      }
-      .program-prep-banner {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-      }
-      .prep-banner-divider {
-        display: none;
       }
     }
 
@@ -2758,21 +2700,6 @@
         <div class="hero-stat-tile" data-reveal data-scroll-to="case-claims" role="button" tabindex="0" aria-label="Перейти к кейсу в страховании">
           <div class="hero-stat-val">1 кейс в страховании</div>
           <div class="hero-stat-label">Claim Status Assistant (КАСКО)</div>
-        </div>
-      </div>
-
-      <!-- ПРОГРАММА И ПОДГОТОВИТЕЛЬНЫЕ ЗАДАНИЯ -->
-      <div class="program-prep-banner" data-reveal>
-        <div class="prep-banner-item">
-          <span class="prep-badge">Неделя 0 · Подготовка</span>
-          <span class="prep-title">«Скачать и установить инструменты»</span>
-          <span class="prep-status">Статус платформы (сверка 26.10.2026): «На проверке»</span>
-        </div>
-        <div class="prep-banner-divider" aria-hidden="true"></div>
-        <div class="prep-banner-item">
-          <span class="prep-badge">Неделя 3 · Дополнительно</span>
-          <span class="prep-title">«Публикация в соцсетях»</span>
-          <span class="prep-status is-optional">Статус: «Не сдано (необязательно)»</span>
         </div>
       </div>
     </div>
