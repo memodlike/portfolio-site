@@ -2191,6 +2191,84 @@
       transition: opacity 0.15s ease;
     }
     .week-bar.has-more-right::after { opacity: 1; }
+
+    /* === MOBILE DOCK (<768px): navigator floats at the bottom, 44px tap targets === */
+    @media (max-width: 767.98px) {
+      .week-navigator {
+        position: fixed;
+        top: auto;
+        left: 10px;
+        right: 10px;
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        z-index: 90;
+        padding: 6px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        box-shadow: 0 6px 16px rgba(14, 42, 33, 0.14);
+      }
+      html[data-theme="dark"] .week-navigator { box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45); }
+      .week-navigator .container { padding-inline: 0; max-width: none; }
+      .week-bar { height: 44px; gap: 6px; }
+      .week-bar::after { border-radius: 0 12px 12px 0; width: 32px; }
+      .program-toggle {
+        height: 44px;
+        min-width: 44px;
+        padding-inline: 12px;
+        border-radius: 12px;
+        font-size: 13px;
+        border-color: var(--forest);
+        color: var(--forest);
+        background: var(--dew);
+      }
+      .week-navigator .solutions-row-label { display: none; }
+      .week-navigator .week-row-solutions { gap: 6px; padding: 5px 4px; margin-block: -5px; }
+      .week-navigator .solution-btn,
+      .week-navigator .solution-btn-case {
+        min-width: 44px;
+        height: 44px;
+        padding-inline: 8px;
+        border-radius: 12px;
+        font-size: 13px;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .week-navigator .solution-btn:active { transform: scale(0.95); }
+      .week-navigator .solutions-sep { height: 24px; }
+      .program-panel {
+        top: auto;
+        bottom: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        border-radius: 18px;
+        padding: 14px 14px 12px;
+        max-height: min(68vh, 560px);
+        box-shadow: 0 -4px 18px rgba(14, 42, 33, 0.16);
+      }
+      .program-panel .week-tick { width: 40px; height: 40px; font-size: 13px; border-radius: 10px; }
+      .program-panel .week-ticks-row { gap: 6px; }
+      body { padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+      .work-section { scroll-margin-top: 72px; }
+    }
+    .program-toggle-icon, .solution-case-icon { display: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    @media (max-width: 767.98px) {
+      .program-toggle { width: 44px; padding: 0; justify-content: center; }
+      .program-toggle-text, .program-toggle-caret, .solution-case-text { display: none; }
+      .program-toggle .program-toggle-icon.is-grid { display: block; }
+      .program-toggle[aria-expanded="true"] .program-toggle-icon.is-grid { display: none; }
+      .program-toggle[aria-expanded="true"] .program-toggle-icon.is-close { display: block; }
+      .program-toggle[aria-expanded="true"] { background: var(--forest); color: var(--paper); }
+      .week-navigator .solution-btn-case { width: 44px; padding: 0; }
+      .solution-case-icon { display: block; }
+    }
+    /* Touch screens: no sticky hover fill after a tap */
+    @media (hover: none) {
+      .solution-btn:not(.is-active-solution):hover {
+        background: var(--surface);
+        color: var(--ink);
+        transform: none;
+      }
+      .solution-btn-case:not(.is-active-solution):hover { background: var(--dew); color: var(--forest); }
+    }
 </style>
 
   <!-- ==========================================================================
@@ -2635,8 +2713,8 @@
   <nav class="week-navigator" id="weekNavigator" aria-label="Программа Product Masters и решения">
     <div class="container week-nav-container">
       <div class="week-bar">
-        <button type="button" class="program-toggle" id="programToggle" aria-expanded="false" aria-controls="programPanel" title="Программа курса, недели 0–26">
-          <span class="program-toggle-text">Курс</span><svg class="program-toggle-caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <button type="button" class="program-toggle" id="programToggle" aria-expanded="false" aria-controls="programPanel" title="Программа курса, недели 0–26" aria-label="Курс: программа, недели 0–26">
+          <svg class="program-toggle-icon is-grid" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><svg class="program-toggle-icon is-close" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="program-toggle-text">Курс</span><svg class="program-toggle-caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div class="week-row-solutions" id="solutionsRow" role="navigation" aria-label="Решения: неделя.уровень">
           <span class="solutions-row-label" id="solutionsRowLabel">Решения</span>
@@ -2654,7 +2732,7 @@
           <a href="#w8-l3" class="solution-btn" data-task-id="w8-l3" title="Неделя 8, Уровень 3: Приоритизация Discovery-задач по Impact/Effort в Jira (Jabu)">8.3</a>
           <a href="#w9-l1" class="solution-btn" data-task-id="w9-l1" title="Неделя 9, Уровень 1: Velocity падает, ретро молчит — диагностика до действий (Jabu)">9.1</a>
           <span class="solutions-sep" aria-hidden="true"></span>
-          <a href="#case-claims" class="solution-btn solution-btn-case" data-task-id="case-claims" title="Отдельный технический кейс: Claim Status Assistant">Claims</a>
+          <a href="#case-claims" class="solution-btn solution-btn-case" data-task-id="case-claims" aria-label="Кейс Claim Status Assistant" title="Отдельный технический кейс: Claim Status Assistant"><svg class="solution-case-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.3-2.9 7.6-7 9.5-4.1-1.9-7-5.2-7-9.5V6l7-3z"/><path d="M9 12.2l2.1 2.1L15.2 10"/></svg><span class="solution-case-text">Claims</span></a>
         </div>
       </div>
       <div class="program-panel" id="programPanel" hidden>
@@ -9890,7 +9968,7 @@
         const header = document.querySelector('.site-header');
         const nav = document.querySelector('.week-navigator');
         const headerH = header ? header.offsetHeight : 56;
-        const navH = nav ? nav.offsetHeight : 40;
+        const navH = (nav && getComputedStyle(nav).position !== 'fixed') ? nav.offsetHeight : 0;
         const totalOffset = headerH + navH + 12;
 
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
