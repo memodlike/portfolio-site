@@ -2165,6 +2165,32 @@
     @media (max-width: 360px) {
       .week-navigator .solution-btn { min-width: 27px; padding-inline: 4px; font-size: 11px; }
     }
+    /* Solutions row: horizontal swipe on narrow screens, active button kept in view by JS */
+    .week-bar { position: relative; }
+    .week-navigator .week-row-solutions {
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 5px 4px;
+      margin-block: -5px;
+      scroll-padding-inline: 12px;
+    }
+    .week-navigator .week-row-solutions::-webkit-scrollbar { display: none; }
+    .week-bar::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 28px;
+      pointer-events: none;
+      background: linear-gradient(to right, transparent, var(--paper));
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .week-bar.has-more-right::after { opacity: 1; }
 </style>
 
   <!-- ==========================================================================
@@ -10041,6 +10067,43 @@
         }
       }
 
+      // Keep the active solution button visible inside the horizontally scrollable row.
+      let lastRevealedSolution = null;
+      let solutionsRowSettled = false;
+      function revealActiveSolution() {
+        const row = document.getElementById('solutionsRow');
+        if (!row) return;
+        const act = row.querySelector('.solution-btn.is-active-solution');
+        if (!act || act === lastRevealedSolution) return;
+        lastRevealedSolution = act;
+        if (row.scrollWidth <= row.clientWidth + 1) return;
+        const r = row.getBoundingClientRect(), a = act.getBoundingClientRect();
+        if (a.left >= r.left + 8 && a.right <= r.right - 32) return;
+        const left = row.scrollLeft + (a.left - r.left) - (r.width - a.width) / 2;
+        row.scrollTo({ left: Math.max(0, left), behavior: solutionsRowSettled ? 'smooth' : 'auto' });
+      }
+      (function initSolutionsRowScroll() {
+        const row = document.getElementById('solutionsRow');
+        const bar = row && row.closest('.week-bar');
+        if (!row || !bar) return;
+        let queued = false;
+        function sync() {
+          queued = false;
+          const more = row.scrollWidth - row.clientWidth - row.scrollLeft > 4;
+          bar.classList.toggle('has-more-right', more);
+        }
+        function queue() { if (!queued) { queued = true; requestAnimationFrame(sync); } }
+        row.addEventListener('scroll', queue, { passive: true });
+        window.addEventListener('resize', () => { lastRevealedSolution = null; queue(); revealActiveSolution(); }, { passive: true });
+        if (!location.hash && row.scrollWidth > row.clientWidth + 1) row.scrollLeft = row.scrollWidth;
+        sync();
+        function settle() { lastRevealedSolution = null; revealActiveSolution(); queue(); }
+        window.addEventListener('load', () => {
+          settle();
+          setTimeout(() => { settle(); solutionsRowSettled = true; }, 900);
+        }, { once: true });
+      })();
+
       function updateActiveTick(targetId) {
         const canonical = resolveTaskId(targetId) || targetId;
         const reg = TASK_REGISTRY[canonical];
@@ -10052,6 +10115,7 @@
           const bTask = btn.getAttribute('data-task-id');
           btn.classList.toggle('is-active-solution', bTask === canonical);
         });
+        revealActiveSolution();
 
         let activeEl = null;
         if (canonical === 'w9-l1') {
