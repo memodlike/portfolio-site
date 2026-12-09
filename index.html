@@ -2721,7 +2721,162 @@
          РЕШЕНИЕ: НЕДЕЛЯ 9 L1 (Velocity падает, ретро молчит — Jabu)
          ================================================================== -->
     <section class="work-section w5 w9" id="w9-l1" aria-labelledby="title-w9-l1">
+      <style>
+        #w9-l1 { --w9-plan: #0F8A63; --w9-unpl: #D08A35; --w9-loss: #7383D9; }
+        html[data-theme="dark"] #w9-l1 { --w9-plan: #34AE83; --w9-unpl: #CF8C36; --w9-loss: #7487E6; }
+        @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) #w9-l1 { --w9-plan: #34AE83; --w9-unpl: #CF8C36; --w9-loss: #7487E6; } }
+        .w9 .w9-pg { font-family: var(--font-mono); font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+        .w9 .w5-head { flex-wrap: wrap; }
+        .w9 .w9-scope { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+        .w9 .w9-scope-i { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 10px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+        .w9 .w9-scope-i b { font-family: var(--font-mono); font-size: 22px; line-height: 26px; color: var(--forest); }
+        .w9 .w9-scope-i span { font-size: 12px; line-height: 16px; color: var(--muted); }
+        .w9 .w9-full { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; background: var(--mist); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+        .w9 .w9-full h4 { margin: 0 0 10px; font-family: var(--font-display); font-size: 15px; line-height: 21px; font-weight: 600; color: var(--ink); }
+        .w9 .w9-full ol, .w9 .w9-full ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+        .w9 .w9-full li { font-size: 13px; line-height: 19px; color: var(--ink); display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px; }
+        .w9 .w9-full li span, .w9 .w9-full li code { font-family: var(--font-mono); font-size: 11.5px; color: var(--forest); }
+        .w9 .w9-full ul li { grid-template-columns: minmax(0, 1fr); gap: 0; color: var(--muted); }
+        .w9 .w9-full ul li code { display: block; color: var(--ink); font-size: 12px; }
+        .w9 .w9-full .w5-links { margin-top: 14px; }
+        .w9 .w9-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .w9 .w9-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; min-width: 0; }
+        .w9 .w9-panel-h { margin: 0 0 6px; display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; line-height: 19px; font-weight: 600; color: var(--ink); }
+        .w9 .w9-panel-h span { font-family: var(--font-mono); font-size: 11px; font-weight: 400; color: var(--muted); }
+        .w9 .w9-chart { display: block; width: 100%; height: auto; overflow: visible; }
+        .w9 .w9-grid { stroke: var(--line); stroke-width: 1; }
+        .w9 .w9-ax { font-family: var(--font-mono); font-size: 10px; fill: var(--muted); }
+        .w9 .w9-ax-t { fill: var(--ink); }
+        .w9 .w9-val { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; fill: var(--ink); }
+        .w9 .w9-band { fill: var(--w9-plan); opacity: .09; }
+        .w9 .w9-target { stroke: var(--w9-unpl); stroke-width: 1.5; stroke-dasharray: 5 4; }
+        .w9 .w9-split { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; opacity: .6; }
+        .w9 .w9-line { fill: none; stroke: var(--w9-plan); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+        .w9 .w9-line.is-mock { stroke-dasharray: 5 4; opacity: .75; }
+        .w9 .w9-dot { fill: var(--w9-plan); stroke: var(--surface); stroke-width: 2; }
+        .w9 .w9-dot.is-mock { fill: var(--surface); stroke: var(--w9-plan); }
+        .w9 .w9-hit { fill: transparent; cursor: default; outline: none; }
+        .w9 .w9-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 8px 0 0; font-size: 12px; line-height: 18px; color: var(--muted); }
+        .w9 .w9-legend i { display: inline-block; width: 16px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+        .w9 .w9-legend i.is-line { height: 2px; background: var(--w9-plan); }
+        .w9 .w9-legend i.is-dash { height: 0; border-top: 2px dashed var(--w9-plan); border-radius: 0; }
+        .w9 .w9-legend i.is-band { background: var(--w9-plan); opacity: .25; }
+        .w9 .w9-legend i.is-tgt { height: 0; border-top: 2px dashed var(--w9-unpl); border-radius: 0; }
+        .w9 .is-plan { background: var(--w9-plan); }
+        .w9 .is-unpl { background: var(--w9-unpl); }
+        .w9 .is-loss { background: var(--w9-loss); }
+        .w9 .w9-cap { display: flex; flex-direction: column; gap: 10px; }
+        .w9 .w9-cap-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) 92px; gap: 10px; align-items: center; }
+        .w9 .w9-cap-row b { font-family: var(--font-mono); font-size: 12px; color: var(--ink); }
+        .w9 .w9-cap-bar { display: flex; gap: 2px; height: 22px; }
+        .w9 .w9-cap-bar i { display: block; height: 100%; border-radius: 4px; }
+        .w9 .w9-cap-num { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+        .w9 .w9-tree { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+        .w9 .w9-branch { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--line); border-radius: 14px; padding: 14px 16px; min-width: 0; }
+        .w9 .w9-branch.is-first { border-top-color: var(--forest); }
+        .w9 .w9-branch-h { margin: 0 0 10px; display: flex; flex-direction: column; font-family: var(--font-display); font-size: 15px; line-height: 21px; font-weight: 600; color: var(--ink); }
+        .w9 .w9-branch-h span { font-family: var(--font-mono); font-size: 11px; font-weight: 400; color: var(--muted); }
+        .w9 .w9-branch ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .w9 .w9-branch li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px; font-size: 13.5px; line-height: 19px; color: var(--ink); }
+        .w9 .w9-branch li b { font-family: var(--font-mono); font-size: 12px; color: var(--forest); padding-top: 1px; }
+        .w9 .w9-branch li small { display: block; font-size: 12px; line-height: 17px; color: var(--muted); }
+        .w9 .w9-gantt { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+        .w9 .w9-g-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: center; }
+        .w9 .w9-g-key { font-size: 12.5px; line-height: 17px; color: var(--ink); }
+        .w9 .w9-g-key small { display: block; font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); }
+        .w9 .w9-g-track { position: relative; height: 24px; background: var(--mist); border-radius: 5px; }
+        .w9 .w9-g-track i { position: absolute; top: 0; bottom: 0; border-radius: 5px; display: flex; align-items: center; padding: 0 8px; font-style: normal; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; background: var(--dew); border: 1px solid var(--forest); }
+        .w9 .w9-g-track i.is-strong { background: var(--forest); color: var(--paper); }
+        .w9 .w9-g-axis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-left: 162px; font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); }
+        .w9 .w9-g-axis span { border-left: 1px solid var(--line); padding-left: 4px; }
+        .w9 .w9-gate { font-size: 12.5px; line-height: 18px; color: var(--muted); margin: 2px 0 0 162px; }
+        .w9 .w9-gate b { color: var(--ink); }
+        .w9 .w9-qs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+        .w9 .w9-q { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+        .w9 .w9-q p { margin: 0; font-size: 14px; line-height: 21px; color: var(--ink); }
+        .w9 .w9-q small { margin-top: auto; font-family: var(--font-mono); font-size: 11px; color: var(--forest); }
+        .w9 .w9-ms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+        .w9 .w9-m { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+        .w9 .w9-m p { margin: 0; }
+        .w9 .w9-m-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+        .w9 .w9-m-h b { font-family: var(--font-mono); font-size: 16px; color: var(--forest); }
+        .w9 .w9-m-h span { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); text-align: right; }
+        .w9 .w9-m-t { font-size: 14.5px; line-height: 20px; font-weight: 600; color: var(--ink); }
+        .w9 .w9-m-k { font-size: 12.5px; line-height: 18px; color: var(--ink); }
+        .w9 .w9-m-k span { display: inline-block; min-width: 38px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--forest); }
+        .w9 .w9-m-k.is-stop span { color: var(--accent-warm-text); }
+        .w9 .w9-retro { display: flex; gap: 3px; }
+        .w9 .w9-retro-s { min-width: 0; background: var(--dew); border: 1px solid var(--forest); border-radius: 8px; padding: 8px; display: flex; flex-direction: column; gap: 2px; }
+        .w9 .w9-retro-s b { font-family: var(--font-mono); font-size: 13px; color: var(--forest); }
+        .w9 .w9-retro-s span { font-size: 11.5px; line-height: 15px; color: var(--ink); overflow-wrap: anywhere; }
+        .w9 .w9-sigs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+        .w9 .w9-sig { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; outline: none; }
+        .w9 .w9-sig-h { margin: 0; font-size: 14px; line-height: 19px; font-weight: 600; color: var(--ink); }
+        .w9 .w9-gauge { position: relative; height: 10px; background: var(--mist); border: 1px solid var(--line); border-radius: 999px; }
+        .w9 .w9-zone { position: absolute; top: -1px; bottom: -1px; background: var(--w9-plan); opacity: .35; border-radius: 999px; }
+        .w9 .w9-mark { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--w9-unpl); box-shadow: 0 0 0 2px var(--surface); }
+        .w9 .w9-sig-v { margin: 0; display: flex; justify-content: space-between; gap: 10px; font-size: 12px; line-height: 17px; color: var(--muted); }
+        .w9 .w9-sig-v b { color: var(--ink); font-weight: 600; }
+        .w9 .w9-rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .w9 .w9-rule { border-left: 3px solid var(--forest); background: var(--mist); border-radius: 0 10px 10px 0; padding: 10px 14px; display: flex; flex-direction: column; gap: 4px; }
+        .w9 .w9-rule p { margin: 0; font-size: 13px; line-height: 19px; color: var(--ink); }
+        .w9 .w9-rule p span { display: inline-block; min-width: 34px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+        .w9 .w9-calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; background: var(--surface); border: 1px solid var(--forest); border-radius: 16px; padding: 18px 20px; }
+        .w9 .w9-calc label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 18px; color: var(--ink); }
+        .w9 .w9-calc label span { display: flex; justify-content: space-between; }
+        .w9 .w9-calc label output { font-family: var(--font-mono); font-weight: 700; color: var(--forest); }
+        .w9 .w9-calc input[type=range] { width: 100%; accent-color: var(--forest); }
+        .w9 .w9-calc-in { display: flex; flex-direction: column; gap: 12px; }
+        .w9 .w9-calc-out { display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+        .w9 .w9-calc-big { font-family: var(--font-mono); font-size: 40px; line-height: 44px; font-weight: 700; color: var(--ink); contain: layout style; }
+        .w9 .w9-calc-big small { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 8px; }
+        .w9 .w9-calc-bar { position: relative; height: 14px; background: var(--mist); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+        .w9 .w9-calc-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--w9-plan); border-radius: 999px; }
+        .w9 .w9-calc-bar.is-low i { background: var(--w9-unpl); }
+        .w9 .w9-calc-bar b { position: absolute; top: -2px; bottom: -2px; left: 80%; width: 2px; background: var(--ink); }
+        .w9 .w9-calc-msg { margin: 0; font-size: 13px; line-height: 19px; color: var(--muted); }
+        .w9 .w9-calc-msg b { color: var(--ink); }
+        .w9 .w9-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+        .w9 .w9-heat-t td, .w9 .w9-heat-t th { text-align: center; }
+        .w9 td.w9-heat { font-family: var(--font-mono); background: color-mix(in srgb, var(--w9-plan) calc(var(--h) * 40%), transparent); }
+        .w9 td.w9-heat.is-ok { font-weight: 700; }
+        .w9 .w9-wf { display: flex; flex-direction: column; gap: 8px; }
+        .w9 .w9-wf-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 84px; gap: 10px; align-items: center; font-size: 12.5px; line-height: 17px; color: var(--ink); }
+        .w9 .w9-wf-row b { font-family: var(--font-mono); font-size: 12px; text-align: right; }
+        .w9 .w9-wf-track { position: relative; height: 18px; background: var(--mist); border-radius: 4px; }
+        .w9 .w9-wf-track i { position: absolute; top: 0; bottom: 0; border-radius: 4px; }
+        .w9 .w9-sub { margin: 4px 0 -4px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+        .w9 .w9-srcs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+        .w9 .w9-src { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px; }
+        .w9 .w9-src b { font-family: var(--font-mono); font-size: 22px; line-height: 24px; color: var(--forest); }
+        .w9 .w9-src p { margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink); }
+        .w9 .w9-src small { display: block; margin-top: 4px; font-size: 11.5px; line-height: 16px; font-weight: 400; color: var(--muted); }
+        .w9 .w9-pipe { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; }
+        .w9 .w9-pipe-i { flex: 1 1 150px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+        .w9 .w9-pipe-i code { font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; color: var(--forest); }
+        .w9 .w9-pipe-i span { font-size: 12px; line-height: 17px; color: var(--muted); }
+        .w9 .w9-pipe-arrow { align-self: center; color: var(--muted); font-family: var(--font-mono); }
+        .w9 .w9-tip { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; max-width: 260px; background: var(--ink); color: var(--paper); font-size: 12px; line-height: 17px; border-radius: 8px; padding: 6px 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, .18); }
+        .w9 [data-tip] { outline: none; }
+        .w9 [data-tip]:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+        @media (max-width: 1100px) { .w9 .w9-scope { grid-template-columns: repeat(4, minmax(0, 1fr)); } .w9 .w9-srcs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .w9 .w9-qs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 900px) {
+          .w9 .w9-full, .w9 .w9-charts, .w9 .w9-tree, .w9 .w9-ms, .w9 .w9-sigs, .w9 .w9-rules, .w9 .w9-calc, .w9 .w9-two, .w9 .w9-srcs, .w9 .w9-qs { grid-template-columns: 1fr; }
+          .w9 .w9-g-row { grid-template-columns: 1fr; gap: 4px; } .w9 .w9-g-axis, .w9 .w9-gate { margin-left: 0; }
+          .w9 .w9-retro { flex-wrap: wrap; } .w9 .w9-retro-s { flex: 1 1 30% !important; }
+          .w9 .w9-wf-row { grid-template-columns: 110px minmax(0, 1fr) 70px; }
+          .w9 .w9-pipe-arrow { display: none; }
+        }
+        @media (max-width: 600px) {
+          .w9 .w9-scope { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          .w9 .w9-g-track i { padding: 0 4px; font-size: 9.5px; }
+          .w9 .w9-long { display: none; }
+          .w9 .w9-wf-row { grid-template-columns: 96px minmax(0, 1fr) 64px; font-size: 12px; }
+          .w9 .w9-cap-row { grid-template-columns: 24px minmax(0, 1fr) 78px; }
+        }
+      </style>
       <div class="scene" data-topic="velocity" aria-hidden="true"></div>
+      <div class="w9-tip" role="tooltip" hidden> </div>
 
       <div class="container">
         <div class="work-section-header">
@@ -2739,7 +2894,7 @@
           <div class="result-tile" data-reveal>
             <div class="result-num-row"><span class="result-big-num">9 гипотез</span><span class="forecast-chip">3 ветви</span></div>
             <div class="tile-visual-bar" aria-hidden="true"><div class="tile-visual-fill " style="width: 100%;"></div></div>
-            <div class="result-tile-label">Процесс, люди, измерение. По молчанию на ретро причину не определить: сначала след в Jira, потом рассказ участника</div>
+            <div class="result-tile-label">Процесс, люди, измерение. Начинаю с измерения: его можно проверить за день, не отвлекая команду</div>
           </div>
           <div class="result-tile" data-reveal>
             <div class="result-num-row"><span class="result-big-num">65% → 80%+</span><span class="forecast-chip">Predictability</span></div>
@@ -2747,138 +2902,245 @@
             <div class="result-tile-label">SP исходного плана / взятые SP, два спринта подряд. Velocity целью не делаем: её легко «улучшить» оценками</div>
           </div>
           <div class="result-tile" data-reveal>
-            <div class="result-num-row"><span class="result-big-num">≤28%</span><span class="forecast-chip">внеплан</span></div>
+            <div class="result-num-row"><span class="result-big-num">≤28%</span><span class="forecast-chip">порог внеплана</span></div>
             <div class="tile-visual-bar" aria-hidden="true"><div class="tile-visual-fill fill-warm" style="width: 28%;"></div></div>
-            <div class="result-tile-label">При плане 36 SP цель 80% достижима лишь при внеплане ≤28% и нулевых потерях, при потерях 4 чел.-дн. — ≤18%</div>
+            <div class="result-tile-label">Выше него цель 80% недостижима при плане 36 SP даже без потерь, при потерях 4 чел.-дн. порог — 18%</div>
           </div>
           <div class="result-tile" data-reveal>
-            <div class="result-num-row"><span class="result-big-num">12/12</span><span class="forecast-chip">самопроверка</span></div>
-            <div class="tile-visual-bar" aria-hidden="true"><div class="tile-visual-fill fill-mint" style="width: 100%;"></div></div>
-            <div class="result-tile-label">verify.py сверяет README, DOCX и PDF; режим --self-test ловит все 12 намеренных подмен цифр</div>
+            <div class="result-num-row"><span class="result-big-num">25%</span><span class="forecast-chip">стресс-сценарий</span></div>
+            <div class="tile-visual-bar" aria-hidden="true"><div class="tile-visual-fill fill-mint" style="width: 25%;"></div></div>
+            <div class="result-tile-label">Минус разработчик и вдвое больше инцидентов: 9 SP из 36, сдвиг вехи до 8,44 рабочего дня</div>
           </div>
         </div>
-        <div class="w5-links" data-reveal>
-          <a href="https://github.com/memodlike/Mid-to-Senior-Product-Manager-AI-Powered/raw/main/Week9_easy_TeamManagement/Karimov_Muhamedzhan_Week9_TeamManagement.pdf" target="_blank" rel="noopener noreferrer" class="w5-btn" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Скачать PDF</a>
-          <a href="https://github.com/memodlike/Mid-to-Senior-Product-Manager-AI-Powered/blob/main/Week9_easy_TeamManagement/Karimov_Muhamedzhan_Week9_TeamManagement.pdf" target="_blank" rel="noopener noreferrer" class="w5-btn">PDF на GitHub</a>
-          <a href="https://github.com/memodlike/Mid-to-Senior-Product-Manager-AI-Powered/tree/main/Week9_easy_TeamManagement" target="_blank" rel="noopener noreferrer" class="w5-btn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>Решение на GitHub</a>
-          <a href="https://github.com/memodlike/Mid-to-Senior-Product-Manager-AI-Powered/blob/main/Week9_easy_TeamManagement/sprints.csv" target="_blank" rel="noopener noreferrer" class="w5-btn">Спринты в CSV</a>
-          <a href="https://github.com/memodlike/Mid-to-Senior-Product-Manager-AI-Powered/blob/main/Week9_easy_TeamManagement/verification.txt" target="_blank" rel="noopener noreferrer" class="w5-btn">Протокол проверки</a>
-          <a href="#w8-l3" class="w5-btn">Бэклог из 8.3</a>
-        </div>
+
         <div class="w5-seq">
+          <div class="w9-scope" data-reveal aria-label="Объём работы"><div class="w9-scope-i"><b>11</b><span>страниц PDF</span></div><div class="w9-scope-i"><b>9</b><span>гипотез в 3 ветвях</span></div><div class="w9-scope-i"><b>11</b><span>вопросов PM</span></div><div class="w9-scope-i"><b>6</b><span>мер с правилом стопа</span></div><div class="w9-scope-i"><b>11</b><span>метрик с порогами</span></div><div class="w9-scope-i"><b>20</b><span>научных и практических источников</span></div><div class="w9-scope-i"><b>4</b><span>графика из данных</span></div><div class="w9-scope-i"><b>12/12</b><span>подмен ловит verify.py</span></div></div>
+
+          <div class="w9-full" data-reveal>
+            <div>
+              <h4>Полное решение — PDF на 11 страниц</h4>
+              <ol><li><span>с. 1–2</span>Карточка решения, первые 48 часов, девять гипотез, цена разрыва</li><li><span>с. 3</span>Вопросы PM и роли RACI</li><li><span>с. 4</span>Меры M1–M6 и первое новое ретро на 45 минут</li><li><span>с. 5–6</span>Отслеживание: шесть сигналов, графики, правила чтения</li><li><span>с. 7</span>Чувствительность, баланс ёмкости, стресс-сценарий</li><li><span>с. 8</span>Ограничения метода, ситуации 1 и 3</li><li><span>с. 9</span>Полная проверка девяти гипотез</li><li><span>с. 10</span>11 метрик: определения, частота, эскалация</li><li><span>с. 11</span>Данные B1–S5 и 20 источников</li></ol>
+            </div>
+            <div>
+              <h4>Папка на GitHub: всё воспроизводится</h4>
+              <ul><li><code>README.md</code>решение целиком</li><li><code>sprints.csv · scale.csv</code>данные и расчёты</li><li><code>analysis.py</code>графики и сводки</li><li><code>verify.py</code>сверка README ↔ DOCX ↔ PDF</li><li><code>research.md</code>обзор 20 источников</li><li><code>verification.txt</code>протокол последнего прогона</li></ul>
+              <div class="w5-links">
+                <a href="https://github.com/memodlike/Mid-to-Senior-Product-Manager-AI-Powered/raw/main/Week9_easy_TeamManagement/Karimov_Muhamedzhan_Week9_TeamManagement.pdf" target="_blank" rel="noopener noreferrer" class="w5-btn" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Скачать PDF</a>
+                <a href="https://github.com/memodlike/Mid-to-Senior-Product-Manager-AI-Powered/tree/main/Week9_easy_TeamManagement" target="_blank" rel="noopener noreferrer" class="w5-btn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>Папка на GitHub</a>
+              </div>
+            </div>
+          </div>
+
           <div class="brief-meta-strip" data-reveal>
             <div><div class="meta-strip-label">Неделя</div><div class="meta-strip-val">Неделя 9 (7 – 13 дек 2026)</div></div>
-            <div><div class="meta-strip-label">Уровень</div><div class="meta-strip-val">Уровень 1 (Легкий), ситуация 2</div></div>
+            <div><div class="meta-strip-label">Уровень</div><div class="meta-strip-val">Уровень 1 (Легкий), ситуация 2 + разбор ситуаций 1 и 3</div></div>
             <div><div class="meta-strip-label">Продукт</div><div class="meta-strip-val">Jabu: B2B-доставка продуктов в магазины у дома</div></div>
-            <div><div class="meta-strip-label">Инструменты</div><div class="meta-strip-skills">Jira, метод критических случаев, 1-2-4-All, шкала Edmondson, RACI, анализ чувствительности, Python</div></div>
+            <div><div class="meta-strip-label">Инструменты</div><div class="meta-strip-skills">Jira, метод критических случаев, 1-2-4-All, шкала Edmondson, RACI, прерванный временной ряд, анализ чувствительности, Python</div></div>
           </div>
           <div class="w5-block" data-reveal>
-            <ol class="w5-route" aria-label="Маршрут по решению"><li>Первые 48 часов</li><li>Вопросы</li><li>Меры</li><li>Отслеживание</li><li class="is-extra">Чувствительность и стресс</li><li class="is-extra">Ситуации 1 и 3</li></ol>
+            <ol class="w5-route" aria-label="Маршрут по решению"><li>Диагноз в цифрах</li><li>План по времени</li><li>Девять гипотез</li><li>Вопросы</li><li>Меры</li><li>Отслеживание</li><li class="is-extra">Чувствительность</li><li class="is-extra">Проверяемость</li></ol>
             <p class="w5-route-note"><i style="background: var(--forest)"></i>основное задание &nbsp; <i style="background: var(--accent-warm)"></i>сверх задания</p>
           </div>
 
           <div class="w5-block">
-            <div class="w5-head" data-reveal><span class="w5-step">Шаг 1</span><span class="w5-kind">Основное задание</span><h3 class="w5-h">Первые 48 часов: сначала проверить измерение</h3></div>
-            <p class="w5-p" data-reveal>В день 1 сам проверяю H7–H9 по истории Jira и календарю: оценки сходных задач, приёмку работ без SP и человеко-дни. Если они объясняют хотя бы 6 из 12 SP разрыва B3, пересчитываю прогноз, и тему молчания на ретро разбираю отдельно. Дни 2–5 — процесс (H1–H3), недели 1–2 — люди (H4–H6) через добровольные 1:1 и анонимный опрос. У операций уточняю, до какого дня они могут ждать решения о пробном выезде в Ошакати.</p>
-            <div class="w5-table-wrap" data-reveal>
-              <table class="w5-table w5-cmp">
-                <thead><tr><th scope="col">Ветвь</th><th scope="col">Гипотезы</th><th scope="col">Первый след</th></tr></thead>
-                <tbody>
-                  <tr><td data-label="Ветвь">Процесс</td><td data-label="Гипотезы">H1 срочные запросы вытесняют план · H2 ждём внешнего решения · H3 доработка съедает время</td><td data-label="Первый след">Связь новой задачи с отложенной, история статусов, повторные открытия дефектов</td></tr>
-                  <tr><td data-label="Ветвь">Люди</td><td data-label="Гипотезы">H4 возражать рискованно · H5 не хватает времени восстановиться · H6 прошлые идеи остались без ответа</td><td data-label="Первый след">Время первого сообщения о риске, дежурства, судьба прежних действий ретро</td></tr>
-                  <tr><td data-label="Ветвь">Измерение</td><td data-label="Гипотезы">H7 изменилась шкала SP · H8 растёт работа без SP · H9 снизилась доступность</td><td data-label="Первый след">Оценки сходных задач, принятые задачи без SP, доступные человеко-дни</td></tr>
-                </tbody>
-              </table>
+            <div class="w5-head" data-reveal><span class="w5-step">Шаг 1</span><span class="w5-kind">Основное задание</span><span class="w9-pg">PDF · с. 2, 5–7</span><h3 class="w5-h">Диагноз в цифрах: что именно упало</h3></div>
+            <p class="w5-p" data-reveal>Velocity падает на 4 SP за спринт, но важнее другое: из исходного плана в B3 сделано только 20 из 40 SP. Внеплан вырос с 8 до 16 человеко-дней, и появились потери, которых в Jira не видно. Без вмешательства через два спринта разрыв с темпом 40 SP составит ещё 36 SP — около 9 рабочих дней команды. Данные условные, наведите на точку, чтобы увидеть значение.</p>
+            <div class="w9-charts" data-reveal>
+              <div class="w9-panel"><p class="w9-panel-h">Velocity, SP <span>база 32 · σ 4</span></p><svg class="w9-chart" viewBox="0 0 340 206" role="img" aria-label="Velocity: B1–B3 база, S1–S5 макет дашборда"><line class="w9-grid" x1="34" x2="328" y1="178.0" y2="178.0"/><text class="w9-ax" x="28" y="181.5" text-anchor="end">0</text><line class="w9-grid" x1="34" x2="328" y1="139.0" y2="139.0"/><text class="w9-ax" x="28" y="142.5" text-anchor="end">10</text><line class="w9-grid" x1="34" x2="328" y1="100.0" y2="100.0"/><text class="w9-ax" x="28" y="103.5" text-anchor="end">20</text><line class="w9-grid" x1="34" x2="328" y1="61.0" y2="61.0"/><text class="w9-ax" x="28" y="64.5" text-anchor="end">30</text><line class="w9-grid" x1="34" x2="328" y1="22.0" y2="22.0"/><text class="w9-ax" x="28" y="25.5" text-anchor="end">40</text><rect class="w9-band" x="34" y="37.6" width="294" height="31.2"/><line class="w9-split" x1="139.0" x2="139.0" y1="22" y2="178"/><polyline class="w9-line" points="34.0,37.6 76.0,53.2 118.0,68.8"/><polyline class="w9-line is-mock" points="118.0,68.8 160.0,64.9 202.0,61.0 244.0,49.3 286.0,41.5 328.0,37.6"/><circle class="w9-dot" cx="34.0" cy="37.6" r="4"/><text class="w9-ax" x="34.0" y="198" text-anchor="middle">B1</text><circle class="w9-hit" cx="34.0" cy="37.6" r="13" tabindex="0" data-tip="B1 · Velocity: 36 SP · база, условно"/><circle class="w9-dot" cx="76.0" cy="53.2" r="4"/><text class="w9-ax" x="76.0" y="198" text-anchor="middle">B2</text><circle class="w9-hit" cx="76.0" cy="53.2" r="13" tabindex="0" data-tip="B2 · Velocity: 32 SP · база, условно"/><circle class="w9-dot" cx="118.0" cy="68.8" r="4"/><text class="w9-ax" x="118.0" y="198" text-anchor="middle">B3</text><circle class="w9-hit" cx="118.0" cy="68.8" r="13" tabindex="0" data-tip="B3 · Velocity: 28 SP · база, условно"/><circle class="w9-dot is-mock" cx="160.0" cy="64.9" r="4"/><text class="w9-ax" x="160.0" y="198" text-anchor="middle">S1</text><circle class="w9-hit" cx="160.0" cy="64.9" r="13" tabindex="0" data-tip="S1 · Velocity: 29 SP · макет дашборда"/><circle class="w9-dot is-mock" cx="202.0" cy="61.0" r="4"/><text class="w9-ax" x="202.0" y="198" text-anchor="middle">S2</text><circle class="w9-hit" cx="202.0" cy="61.0" r="13" tabindex="0" data-tip="S2 · Velocity: 30 SP · макет дашборда"/><circle class="w9-dot is-mock" cx="244.0" cy="49.3" r="4"/><text class="w9-ax" x="244.0" y="198" text-anchor="middle">S3</text><circle class="w9-hit" cx="244.0" cy="49.3" r="13" tabindex="0" data-tip="S3 · Velocity: 33 SP · макет дашборда"/><circle class="w9-dot is-mock" cx="286.0" cy="41.5" r="4"/><text class="w9-ax" x="286.0" y="198" text-anchor="middle">S4</text><circle class="w9-hit" cx="286.0" cy="41.5" r="13" tabindex="0" data-tip="S4 · Velocity: 35 SP · макет дашборда"/><circle class="w9-dot is-mock" cx="328.0" cy="37.6" r="4"/><text class="w9-ax" x="328.0" y="198" text-anchor="middle">S5</text><circle class="w9-hit" cx="328.0" cy="37.6" r="13" tabindex="0" data-tip="S5 · Velocity: 36 SP · макет дашборда"/><text class="w9-val" x="41.0" y="28.6" text-anchor="start">36 SP</text><text class="w9-val" x="118.0" y="85.8" text-anchor="middle">28 SP</text><text class="w9-val" x="321.0" y="28.6" text-anchor="end">36 SP</text></svg></div>
+              <div class="w9-panel"><p class="w9-panel-h">Predictability, % <span>база 65 · σ 15</span></p><svg class="w9-chart" viewBox="0 0 340 206" role="img" aria-label="Predictability: B1–B3 база, S1–S5 макет дашборда"><line class="w9-grid" x1="34" x2="328" y1="178.0" y2="178.0"/><text class="w9-ax" x="28" y="181.5" text-anchor="end">0</text><line class="w9-grid" x1="34" x2="328" y1="139.0" y2="139.0"/><text class="w9-ax" x="28" y="142.5" text-anchor="end">25</text><line class="w9-grid" x1="34" x2="328" y1="100.0" y2="100.0"/><text class="w9-ax" x="28" y="103.5" text-anchor="end">50</text><line class="w9-grid" x1="34" x2="328" y1="61.0" y2="61.0"/><text class="w9-ax" x="28" y="64.5" text-anchor="end">75</text><line class="w9-grid" x1="34" x2="328" y1="22.0" y2="22.0"/><text class="w9-ax" x="28" y="25.5" text-anchor="end">100</text><rect class="w9-band" x="34" y="53.2" width="294" height="46.8"/><line class="w9-target" x1="34" x2="328" y1="53.2" y2="53.2"/><text class="w9-ax w9-ax-t" x="181.0" y="47.2" text-anchor="middle">цель 80%</text><line class="w9-split" x1="139.0" x2="139.0" y1="22" y2="178"/><polyline class="w9-line" points="34.0,53.2 76.0,76.6 118.0,100.0"/><polyline class="w9-line is-mock" points="118.0,100.0 160.0,82.7 202.0,74.0 244.0,56.7 286.0,43.7 328.0,39.3"/><circle class="w9-dot" cx="34.0" cy="53.2" r="4"/><text class="w9-ax" x="34.0" y="198" text-anchor="middle">B1</text><circle class="w9-hit" cx="34.0" cy="53.2" r="13" tabindex="0" data-tip="B1 · Predictability: 80% · база, условно"/><circle class="w9-dot" cx="76.0" cy="76.6" r="4"/><text class="w9-ax" x="76.0" y="198" text-anchor="middle">B2</text><circle class="w9-hit" cx="76.0" cy="76.6" r="13" tabindex="0" data-tip="B2 · Predictability: 65% · база, условно"/><circle class="w9-dot" cx="118.0" cy="100.0" r="4"/><text class="w9-ax" x="118.0" y="198" text-anchor="middle">B3</text><circle class="w9-hit" cx="118.0" cy="100.0" r="13" tabindex="0" data-tip="B3 · Predictability: 50% · база, условно"/><circle class="w9-dot is-mock" cx="160.0" cy="82.7" r="4"/><text class="w9-ax" x="160.0" y="198" text-anchor="middle">S1</text><circle class="w9-hit" cx="160.0" cy="82.7" r="13" tabindex="0" data-tip="S1 · Predictability: 61,1% · макет дашборда"/><circle class="w9-dot is-mock" cx="202.0" cy="74.0" r="4"/><text class="w9-ax" x="202.0" y="198" text-anchor="middle">S2</text><circle class="w9-hit" cx="202.0" cy="74.0" r="13" tabindex="0" data-tip="S2 · Predictability: 66,7% · макет дашборда"/><circle class="w9-dot is-mock" cx="244.0" cy="56.7" r="4"/><text class="w9-ax" x="244.0" y="198" text-anchor="middle">S3</text><circle class="w9-hit" cx="244.0" cy="56.7" r="13" tabindex="0" data-tip="S3 · Predictability: 77,8% · макет дашборда"/><circle class="w9-dot is-mock" cx="286.0" cy="43.7" r="4"/><text class="w9-ax" x="286.0" y="198" text-anchor="middle">S4</text><circle class="w9-hit" cx="286.0" cy="43.7" r="13" tabindex="0" data-tip="S4 · Predictability: 86,1% · макет дашборда"/><circle class="w9-dot is-mock" cx="328.0" cy="39.3" r="4"/><text class="w9-ax" x="328.0" y="198" text-anchor="middle">S5</text><circle class="w9-hit" cx="328.0" cy="39.3" r="13" tabindex="0" data-tip="S5 · Predictability: 88,9% · макет дашборда"/><text class="w9-val" x="41.0" y="44.2" text-anchor="start">80%</text><text class="w9-val" x="118.0" y="117.0" text-anchor="middle">50%</text><text class="w9-val" x="321.0" y="30.3" text-anchor="end">88,9%</text></svg></div>
+            </div>
+            <p class="w9-legend"><span><i class="is-line"></i>B1–B3 база</span><span><i class="is-dash"></i>S1–S5 макет дашборда</span><span><i class="is-band"></i>полоса база ±1σ</span><span><i class="is-tgt"></i>цель 80%</span></p>
+            <div class="w9-panel" data-reveal>
+              <p class="w9-panel-h">Куда ушли 40 человеко-дней спринта <span>план · внеплан · потери</span></p>
+              <div class="w9-cap"><div class="w9-cap-row"><b>B1</b><div class="w9-cap-bar"><i class="is-plan" style="width:80.0%" tabindex="0" data-tip="B1: план — 32 чел.-дн. из 40"></i><i class="is-unpl" style="width:20.0%" tabindex="0" data-tip="B1: внеплан — 8 чел.-дн. из 40"></i></div><span class="w9-cap-num">32 · 8 · 0</span></div>
+<div class="w9-cap-row"><b>B2</b><div class="w9-cap-bar"><i class="is-plan" style="width:65.0%" tabindex="0" data-tip="B2: план — 26 чел.-дн. из 40"></i><i class="is-unpl" style="width:30.0%" tabindex="0" data-tip="B2: внеплан — 12 чел.-дн. из 40"></i><i class="is-loss" style="width:5.0%" tabindex="0" data-tip="B2: потери — 2 чел.-дн. из 40"></i></div><span class="w9-cap-num">26 · 12 · 2</span></div>
+<div class="w9-cap-row"><b>B3</b><div class="w9-cap-bar"><i class="is-plan" style="width:50.0%" tabindex="0" data-tip="B3: план — 20 чел.-дн. из 40"></i><i class="is-unpl" style="width:40.0%" tabindex="0" data-tip="B3: внеплан — 16 чел.-дн. из 40"></i><i class="is-loss" style="width:10.0%" tabindex="0" data-tip="B3: потери — 4 чел.-дн. из 40"></i></div><span class="w9-cap-num">20 · 16 · 4</span></div></div>
+              <p class="w9-legend"><span><i class="is-plan"></i>выполнено из исходного плана</span><span><i class="is-unpl"></i>внеплан</span><span><i class="is-loss"></i>потери, не видные в Jira</span></p>
+            </div>
+            <details class="w5-details" data-reveal><summary>Данные графиков: восемь спринтов</summary><div class="w5-table-wrap"><table class="w5-table w5-cmp"><thead><tr><th scope="col">Спринт</th><th scope="col">Velocity, SP</th><th scope="col">Predictability</th><th scope="col">Доля внеплана</th></tr></thead><tbody>
+<tr><td data-label="Спринт">B1</td><td data-label="Velocity, SP">36</td><td data-label="Predictability">80%</td><td data-label="Доля внеплана">20%</td></tr>
+<tr><td data-label="Спринт">B2</td><td data-label="Velocity, SP">32</td><td data-label="Predictability">65%</td><td data-label="Доля внеплана">30%</td></tr>
+<tr><td data-label="Спринт">B3</td><td data-label="Velocity, SP">28</td><td data-label="Predictability">50%</td><td data-label="Доля внеплана">40%</td></tr>
+<tr><td data-label="Спринт">S1</td><td data-label="Velocity, SP">29</td><td data-label="Predictability">61,1%</td><td data-label="Доля внеплана">40%</td></tr>
+<tr><td data-label="Спринт">S2</td><td data-label="Velocity, SP">30</td><td data-label="Predictability">66,7%</td><td data-label="Доля внеплана">35%</td></tr>
+<tr><td data-label="Спринт">S3</td><td data-label="Velocity, SP">33</td><td data-label="Predictability">77,8%</td><td data-label="Доля внеплана">25%</td></tr>
+<tr><td data-label="Спринт">S4</td><td data-label="Velocity, SP">35</td><td data-label="Predictability">86,1%</td><td data-label="Доля внеплана">20%</td></tr>
+<tr><td data-label="Спринт">S5</td><td data-label="Velocity, SP">36</td><td data-label="Predictability">88,9%</td><td data-label="Доля внеплана">17,5%</td></tr>
+</tbody></table></div></details>
+          </div>
+
+          <div class="w5-block">
+            <div class="w5-head" data-reveal><span class="w5-step">Шаг 2</span><span class="w5-kind">Основное задание</span><span class="w9-pg">PDF · с. 1</span><h3 class="w5-h">План по времени: от 48 часов до шести спринтов</h3></div>
+            <div class="w9-gantt" data-reveal>
+              <div class="w9-g-axis"><span>S1</span><span>S2</span><span>S3</span><span>S4</span><span>S5</span><span>S6</span></div>
+              <div class="w9-g-row"><p class="w9-g-key">Измерение · H7–H9<small>день 1, PM сам</small></p><div class="w9-g-track"><i class="is-strong" style="left:0;width:2%" tabindex="0" data-tip="День 1: шкала SP, работа без SP, доступность — по истории Jira и календарю"></i></div></div>
+              <div class="w9-g-row"><p class="w9-g-key">Процесс · H1–H3<small>дни 2–5</small></p><div class="w9-g-track"><i style="left:1.7%;width:6.6%" tabindex="0" data-tip="Дни 2–5: журнал запросов, блокировки, один эпизод с участниками"><span class="w9-long">H1–H3</span></i></div></div>
+              <div class="w9-g-row"><p class="w9-g-key">Люди · H4–H6<small>недели 1–2</small></p><div class="w9-g-track"><i style="left:0;width:16.7%" tabindex="0" data-tip="Недели 1–2: добровольные 1:1 и анонимный опрос до смены ретро">1:1<span class="w9-long"> и опрос</span></i></div></div>
+              <div class="w9-g-row"><p class="w9-g-key">Фазы и меры<small>шесть спринтов</small></p><div class="w9-g-track"><i class="is-strong" style="left:0;width:16.4%" tabindex="0" data-tip="S1 — стабилизация: M1 план, M2 новое ретро">M1 · M2</i><i style="left:16.9%;width:16.2%" tabindex="0" data-tip="S2 — диагностика: M3, к концу выбираем одну гипотезу">M3</i><i class="is-strong" style="left:33.6%;width:32.8%" tabindex="0" data-tip="S3–S4 — эксперимент: M4 при H1 или M5 при H2">M4 или M5</i><i style="left:66.9%;width:33.1%" tabindex="0" data-tip="S5–S6 — закрепление: M6, в S6 решаем, оставить ли порядок">M6</i></div></div>
+              <p class="w9-gate"><b>Ворота 1:</b> если H7–H9 объясняют ≥6 из 12 SP разрыва B3, пересчитываю прогноз. <b>Ворота 2:</b> к концу S2 — одна гипотеза для пилота. <b>Ворота 3:</b> в S6 — оставить новый порядок или нет.</p>
             </div>
           </div>
 
           <div class="w5-block">
-            <div class="w5-head" data-reveal><span class="w5-step">Шаг 2</span><span class="w5-kind">Основное задание</span><h3 class="w5-h">Вопросы: о прошлом поведении, а не о мнениях</h3></div>
-            <p class="w5-p" data-reveal>Сначала открытый вопрос, затем конкретный эпизод, объяснение участник предлагает сам. Так устроен сбор событий перед интерпретацией у Derby и Larsen и метод критических случаев Flanagan. Всего 11 вопросов, ниже шесть.</p>
-            <div class="w5-table-wrap" data-reveal>
-              <table class="w5-table w5-cmp">
-                <thead><tr><th scope="col">Где</th><th scope="col">Как спрошу</th><th scope="col">Что выясню</th></tr></thead>
-                <tbody>
-                  <tr><td data-label="Где">1:1</td><td data-label="Как спрошу">«Как ты выбирал работу? Вспомни один день».</td><td data-label="Что выясню">Приоритеты, H1</td></tr>
-                  <tr><td data-label="Где">1:1</td><td data-label="Как спрошу">«Как обсуждали риски? Расскажи о последнем разговоре».</td><td data-label="Что выясню">Реакция команды, H4</td></tr>
-                  <tr><td data-label="Где">Анонимно</td><td data-label="Как спрошу">«Как прошло ретро? Опиши один запомнившийся момент».</td><td data-label="Что выясню">Опыт участия, H4/H6</td></tr>
-                  <tr><td data-label="Где">На ретро</td><td data-label="Как спрошу">«Что было после встречи? Проследим одно решение».</td><td data-label="Что выясню">Судьба действия, H6</td></tr>
-                  <tr><td data-label="Где">У доски Jira</td><td data-label="Как спрошу">«Как оценивали задачи? Разберём две похожие карточки».</td><td data-label="Что выясню">Оценки и охват, H7/H8</td></tr>
-                  <tr><td data-label="Где">С операциями</td><td data-label="Как спрошу">«Как шла работа с адресом? Вспомните последний заказ».</td><td data-label="Что выясню">Зависимость, H2</td></tr>
-                </tbody>
-              </table>
+            <div class="w5-head" data-reveal><span class="w5-step">Шаг 3</span><span class="w5-kind">Основное задание</span><span class="w9-pg">PDF · с. 2, 9</span><h3 class="w5-h">Девять гипотез: по молчанию на ретро причину не определить</h3></div>
+            <div class="w9-tree" data-reveal><div class="w9-branch is-first"><p class="w9-branch-h">Измерение<span>день 1 · сам по Jira</span></p><ul><li><b>H7</b><span>Изменилась шкала SP<small>след: оценки трёх пар сходных задач</small></span></li><li><b>H8</b><span>Растёт работа без SP<small>след: принятые задачи без оценки</small></span></li><li><b>H9</b><span>Снизилась доступность<small>след: доступные человеко-дни</small></span></li></ul></div><div class="w9-branch "><p class="w9-branch-h">Процесс<span>дни 2–5 · журнал и эпизод</span></p><ul><li><b>H1</b><span>Срочное вытесняет план<small>след: связь новой задачи с отложенной</small></span></li><li><b>H2</b><span>Ждём внешнего решения<small>след: история статусов проверки адреса</small></span></li><li><b>H3</b><span>Доработка съедает время<small>след: повторные открытия дефектов</small></span></li></ul></div><div class="w9-branch "><p class="w9-branch-h">Люди<span>недели 1–2 · 1:1 и опрос</span></p><ul><li><b>H4</b><span>Возражать рискованно<small>след: время первого сообщения о риске</small></span></li><li><b>H5</b><span>Нет времени восстановиться<small>след: смены и дежурства</small></span></li><li><b>H6</b><span>Идеи остались без ответа<small>след: судьба прежних действий ретро</small></span></li></ul></div></div>
+            <details class="w5-details" data-reveal><summary>Как подтверждаю или опровергаю каждую гипотезу</summary><div class="w5-table-wrap"><table class="w5-table w5-cmp"><thead><tr><th scope="col">Гипотеза и след</th><th scope="col">Поддержит</th><th scope="col">Опровергнет</th></tr></thead><tbody>
+<tr><td data-label="Гипотеза и след">H1 · добавления и снятые задачи</td><td data-label="Поддержит">внеплан ≥30% в двух из трёх спринтов и ≥2 управляемых переключения</td><td data-label="Опровергнет">при полном учёте таких эпизодов нет</td></tr>
+<tr><td data-label="Гипотеза и след">H2 · ожидание критических задач</td><td data-label="Поддержит">≥2 задачи ждали одного партнёра >1 дня</td><td data-label="Опровергнет">цепочка проверена, ожидания нет</td></tr>
+<tr><td data-label="Гипотеза и след">H3 · повторные открытия</td><td data-label="Поддержит">≥2 повтора одной технической причины</td><td data-label="Опровергнет">все переносы — новые требования</td></tr>
+<tr><td data-label="Гипотеза и след">H4 · риск внесли после срыва</td><td data-label="Поддержит">эпизод последствий и второй независимый сигнал</td><td data-label="Опровергнет">примеры безопасного возражения</td></tr>
+<tr><td data-label="Гипотеза и след">H5 · дежурства</td><td data-label="Поддержит">≥50% высоких ответов в двух волнах</td><td data-label="Опровергнет">обе волны ниже порога</td></tr>
+<tr><td data-label="Гипотеза и след">H6 · просроченные действия ретро</td><td data-label="Поддержит">≥2 рассказа о забытых решениях</td><td data-label="Опровергнет">всё закрыто с результатом</td></tr>
+<tr><td data-label="Гипотеза и след">H7 · история SP трёх пар задач</td><td data-label="Поддержит">≥2 пары сменили категорию при прежнем содержании</td><td data-label="Опровергнет">все три стабильны</td></tr>
+<tr><td data-label="Гипотеза и след">H8 · доля задач без SP</td><td data-label="Поддержит">доля выросла при сопоставимом результате</td><td data-label="Опровергнет">доля стабильна</td></tr>
+<tr><td data-label="Гипотеза и след">H9 · состав и календарь</td><td data-label="Поддержит">дней меньше, SP на чел.-день ±10%</td><td data-label="Опровергнет">состав и дни стабильны, Velocity падает</td></tr>
+</tbody></table></div></details>
+          </div>
+
+          <div class="w5-block">
+            <div class="w5-head" data-reveal><span class="w5-step">Шаг 4</span><span class="w5-kind">Основное задание</span><span class="w9-pg">PDF · с. 3</span><h3 class="w5-h">Вопросы: о прошлом поведении, а не о мнениях</h3></div>
+            <p class="w5-p" data-reveal>Сначала открытый вопрос, затем конкретный эпизод; объяснение участник предлагает сам. Так устроен сбор событий у Derby и Larsen и метод критических случаев Flanagan. Гипотезу видит только исследователь, чтобы не подсказывать ответ.</p>
+            <div class="w9-qs" data-reveal><div class="w9-q"><span class="w5-when">1:1</span><p>«Как ты выбирал работу? Вспомни один день».</p><small>H1</small></div><div class="w9-q"><span class="w5-when">Анонимно</span><p>«Как прошло ретро? Опиши один запомнившийся момент».</p><small>H4 · H6</small></div><div class="w9-q"><span class="w5-when">У доски Jira</span><p>«Как оценивали задачи? Разберём две похожие карточки».</p><small>H7 · H8</small></div><div class="w9-q"><span class="w5-when">С операциями</span><p>«Как шла работа с адресом? Вспомните последний заказ».</p><small>H2</small></div></div>
+            <details class="w5-details" data-reveal><summary>Все 11 вопросов и роли RACI</summary><div class="w5-table-wrap"><table class="w5-table w5-cmp"><thead><tr><th scope="col">Где</th><th scope="col">Как спрошу</th><th scope="col">Что выясню</th></tr></thead><tbody>
+<tr><td data-label="Где">1:1</td><td data-label="Как спрошу">«Как ты выбирал работу? Вспомни один день».</td><td data-label="Что выясню">Приоритеты, H1</td></tr>
+<tr><td data-label="Где">1:1</td><td data-label="Как спрошу">«Как обсуждали риски? Расскажи о последнем разговоре».</td><td data-label="Что выясню">Реакция команды, H4</td></tr>
+<tr><td data-label="Где">1:1</td><td data-label="Как спрошу">«Как чувствовал себя после работы? Вспомни вчерашний вечер».</td><td data-label="Что выясню">Нагрузка, H5</td></tr>
+<tr><td data-label="Где">Анонимно</td><td data-label="Как спрошу">«Как прошло ретро? Опиши один запомнившийся момент».</td><td data-label="Что выясню">Опыт участия, H4/H6</td></tr>
+<tr><td data-label="Где">На ретро</td><td data-label="Как спрошу">«Что было после встречи? Проследим одно решение».</td><td data-label="Что выясню">Судьба действия, H6</td></tr>
+<tr><td data-label="Где">На ретро</td><td data-label="Как спрошу">«Как завершился заказ? Разберём последний случай».</td><td data-label="Что выясню">Ценность, H8</td></tr>
+<tr><td data-label="Где">У доски Jira</td><td data-label="Как спрошу">«Как шла работа? Пройдём путь одной карточки».</td><td data-label="Что выясню">Доработка, H3</td></tr>
+<tr><td data-label="Где">У доски Jira</td><td data-label="Как спрошу">«Как оценивали задачи? Разберём две похожие карточки».</td><td data-label="Что выясню">Оценки и охват, H7/H8</td></tr>
+<tr><td data-label="Где">С календарём</td><td data-label="Как спрошу">«Как распределили время? Восстановим одну неделю».</td><td data-label="Что выясню">Доступность, H9</td></tr>
+<tr><td data-label="Где">С операциями</td><td data-label="Как спрошу">«Как шла работа с адресом? Вспомните последний заказ».</td><td data-label="Что выясню">Зависимость, H2</td></tr>
+<tr><td data-label="Где">С заказчиком</td><td data-label="Как спрошу">«Как обрабатывали обращения? Расскажи о последнем».</td><td data-label="Что выясню">Срочность, H1</td></tr>
+</tbody></table></div><div class="w5-table-wrap"><table class="w5-table w5-cmp"><thead><tr><th scope="col">Решение</th><th scope="col">A · R</th><th scope="col">C · I</th></tr></thead><tbody>
+<tr><td data-label="Решение">Сверить план и блокировки</td><td data-label="A · R">A — PM, R — техлид</td><td data-label="C · I">C — QA, I — команда</td></tr>
+<tr><td data-label="Решение">Провести ретро</td><td data-label="A · R">A — Scrum Master / сменный фасилитатор, R — ведущий</td><td data-label="C · I">C — PM и команда, I — операции</td></tr>
+<tr><td data-label="Решение">Принять срочный запрос</td><td data-label="A · R">A — PM, R — дежурный</td><td data-label="C · I">C — операции и QA, I — команда</td></tr>
+<tr><td data-label="Решение">Остановить изменение при критичном сбое</td><td data-label="A · R">A — техлид, R — дежурный и QA</td><td data-label="C · I">C — PM, I — CPO</td></tr>
+<tr><td data-label="Решение">Сдвиг вехи за пределы резерва</td><td data-label="A · R">A — CPO, R — PM</td><td data-label="C · I">C — операции и техлид, I — команда</td></tr>
+</tbody></table></div></details>
+          </div>
+
+          <div class="w5-block">
+            <div class="w5-head" data-reveal><span class="w5-step">Шаг 5</span><span class="w5-kind">Основное задание</span><span class="w9-pg">PDF · с. 4</span><h3 class="w5-h">Меры: шесть шагов, у каждого цель и правило остановки</h3></div>
+            <div class="w9-ms" data-reveal><div class="w9-m"><p class="w9-m-h"><b>M1</b><span>S1</span></p><p class="w9-m-t">Зафиксировать план</p><p class="w9-m-k"><span>цель</span>100% добавлений с датой, причиной и решением</p><p class="w9-m-k is-stop"><span>стоп</span>хватает истории Jira</p></div><div class="w9-m"><p class="w9-m-h"><b>M2</b><span>с S1</span></p><p class="w9-m-t">Новый формат ретро</p><p class="w9-m-k"><span>цель</span>≥2 идеи, ≥80% пунктов в срок</p><p class="w9-m-k is-stop"><span>стоп</span>риск узнать автора</p></div><div class="w9-m"><p class="w9-m-h"><b>M3</b><span>S2</span></p><p class="w9-m-t">Восстановить эпизоды</p><p class="w9-m-k"><span>цель</span>событие + пояснение участника</p><p class="w9-m-k is-stop"><span>стоп</span>гипотеза опровергнута</p></div><div class="w9-m"><p class="w9-m-h"><b>M4</b><span>S3–S4 · если H1</span></p><p class="w9-m-t">Один вход для срочного</p><p class="w9-m-k"><span>цель</span>внеплан ≤20%, Predictability >80%</p><p class="w9-m-k is-stop"><span>стоп</span>вред аварийной помощи</p></div><div class="w9-m"><p class="w9-m-h"><b>M5</b><span>S3–S4 · если H2</span></p><p class="w9-m-t">Окно ответа операций</p><p class="w9-m-k"><span>цель</span>≤1 критической задачи ждёт >1 дня</p><p class="w9-m-k is-stop"><span>стоп</span>обход приёмки</p></div><div class="w9-m"><p class="w9-m-h"><b>M6</b><span>S5–S6</span></p><p class="w9-m-t">Повторить с новым дежурным</p><p class="w9-m-k"><span>цель</span>два успешных спринта и польза для вехи</p><p class="w9-m-k is-stop"><span>стоп</span>нет пользы для решения</p></div></div>
+            <div class="w9-panel" data-reveal>
+              <p class="w9-panel-h">Первое новое ретро · 45 минут <span>PM говорит последним</span></p>
+              <div class="w9-retro"><div class="w9-retro-s" style="flex:5" tabindex="0" data-tip="Прошлые пункты · 5 мин"><b>5′</b><span>Прошлые пункты</span></div><div class="w9-retro-s" style="flex:7" tabindex="0" data-tip="Тихая анонимная запись · 7 мин"><b>7′</b><span>Тихая анонимная запись</span></div><div class="w9-retro-s" style="flex:10" tabindex="0" data-tip="Таймлайн спринта · 10 мин"><b>10′</b><span>Таймлайн спринта</span></div><div class="w9-retro-s" style="flex:10" tabindex="0" data-tip="1-2-4-All · 10 мин"><b>10′</b><span>1-2-4-All</span></div><div class="w9-retro-s" style="flex:5" tabindex="0" data-tip="Голосование · 5 мин"><b>5′</b><span>Голосование</span></div><div class="w9-retro-s" style="flex:8" tabindex="0" data-tip="≤2 действия с владельцем · 8 мин"><b>8′</b><span>≤2 действия с владельцем</span></div></div>
+              <p class="w5-muted" style="margin-top:10px">Фасилитатор меняется каждый спринт. Итог опроса показываем при ≥5 ответах, без имён и цитат. Velocity не служит оценкой человека. Предложение без владельца и срока остаётся на доске.</p>
             </div>
           </div>
 
           <div class="w5-block">
-            <div class="w5-head" data-reveal><span class="w5-step">Шаг 3</span><span class="w5-kind">Основное задание</span><h3 class="w5-h">Меры: шесть шагов с правилом остановки</h3></div>
-            <p class="w5-p" data-reveal>Фазы: S1 — стабилизация, S2 — диагностика, S3–S4 — эксперименты, S5–S6 — закрепление. До старта договариваемся, при каком результате продолжаем, меняем или останавливаем каждую меру.</p>
-            <div class="w5-table-wrap" data-reveal>
-              <table class="w5-table w5-cmp">
-                <thead><tr><th scope="col">Мера и срок</th><th scope="col">Метрика и защита</th><th scope="col">Когда останавливаем</th></tr></thead>
-                <tbody>
-                  <tr><td data-label="Мера и срок">M1 · S1 · зафиксировать план: у каждого добавления видна цена переключения</td><td data-label="Метрика и защита">100% добавлений с датой, причиной и решением; аварии берём сразу</td><td data-label="Когда останавливаем">Ручной учёт не нужен, когда хватает истории Jira</td></tr>
-                  <tr><td data-label="Мера и срок">M2 · с S1 · новый формат ретро</td><td data-label="Метрика и защита">≥2 идеи за ретро, ≥80% пунктов в срок за два спринта; участие добровольное</td><td data-label="Когда останавливаем">Риск узнать автора — публикацию прекращаем</td></tr>
-                  <tr><td data-label="Мера и срок">M3 · S2 · восстановить эпизоды с участниками</td><td data-label="Метрика и защита">Запись события и пояснение участника; при расхождении причина открыта</td><td data-label="Когда останавливаем">Гипотеза опровергнута</td></tr>
-                  <tr><td data-label="Мера и срок">M4 · S3–S4, если H1 · один вход для срочных запросов</td><td data-label="Метрика и защита">Внеплан ≤20%, Predictability >80%, качество и нагрузка в пределах</td><td data-label="Когда останавливаем">Вред или задержка аварийной помощи</td></tr>
-                  <tr><td data-label="Мера и срок">M5 · S3–S4, если H2 · окно ответа операций</td><td data-label="Метрика и защита">≤1 критической задачи за спринт ждёт >1 дня; приёмка адреса обязательна</td><td data-label="Когда останавливаем">Обход приёмки или опровержение H2</td></tr>
-                  <tr><td data-label="Мера и срок">M6 · S5–S6 · повторить с новым дежурным</td><td data-label="Метрика и защита">Два успешных спринта, цель ветви, приёмка вехи</td><td data-label="Когда останавливаем">Нет пользы для решения о выезде</td></tr>
-                </tbody>
-              </table>
+            <div class="w5-head" data-reveal><span class="w5-step">Шаг 6</span><span class="w5-kind">Основное задание</span><span class="w9-pg">PDF · с. 5–6, 10</span><h3 class="w5-h">Отслеживание: шесть сигналов и правила чтения</h3></div>
+            <div class="w9-sigs" data-reveal><div class="w9-sig" tabindex="0" data-tip="Predictability: база 65% → цель >80% два спринта"><p class="w9-sig-h">Predictability</p><div class="w9-gauge"><i class="w9-zone" style="left:80.0%;width:20.0%"></i><i class="w9-mark" style="left:65.0%"></i></div><p class="w9-sig-v"><span>база <b>65%</b></span><span>цель <b>>80% два спринта</b></span></p></div><div class="w9-sig" tabindex="0" data-tip="Доля внеплана: база 30% → цель ≤20%"><p class="w9-sig-h">Доля внеплана</p><div class="w9-gauge"><i class="w9-zone" style="left:0.0%;width:40.0%"></i><i class="w9-mark" style="left:60.0%"></i></div><p class="w9-sig-v"><span>база <b>30%</b></span><span>цель <b>≤20%</b></span></p></div><div class="w9-sig" tabindex="0" data-tip="Потери ёмкости: база 4 чел.-дн. в B3 → цель ≤2 за спринт"><p class="w9-sig-h">Потери ёмкости</p><div class="w9-gauge"><i class="w9-zone" style="left:0.0%;width:25.0%"></i><i class="w9-mark" style="left:50.0%"></i></div><p class="w9-sig-v"><span>база <b>4 чел.-дн. в B3</b></span><span>цель <b>≤2 за спринт</b></span></p></div><div class="w9-sig" tabindex="0" data-tip="Change failure rate: база 10% → цель ≤10%"><p class="w9-sig-h">Change failure rate</p><div class="w9-gauge"><i class="w9-zone" style="left:0.0%;width:50.0%"></i><i class="w9-mark" style="left:50.0%"></i></div><p class="w9-sig-v"><span>база <b>10%</b></span><span>цель <b>≤10%</b></span></p></div><div class="w9-sig" tabindex="0" data-tip="Идеи на ретро: база 0 → цель ≥2 за ретро"><p class="w9-sig-h">Идеи на ретро</p><div class="w9-gauge"><i class="w9-zone" style="left:40.0%;width:60.0%"></i><i class="w9-mark" style="left:0.0%"></i></div><p class="w9-sig-v"><span>база <b>0</b></span><span>цель <b>≥2 за ретро</b></span></p></div><div class="w9-sig" tabindex="0" data-tip="Шкала Edmondson: база 4,0 из 7 → цель рост ≥0,5"><p class="w9-sig-h">Шкала Edmondson</p><div class="w9-gauge"><i class="w9-zone" style="left:64.3%;width:35.7%"></i><i class="w9-mark" style="left:57.1%"></i></div><p class="w9-sig-v"><span>база <b>4,0 из 7</b></span><span>цель <b>рост ≥0,5</b></span></p></div></div>
+            <p class="w9-legend"><span><i class="is-plan"></i>целевая зона</span><span><i class="is-unpl"></i>база B3 (условно)</span></p>
+            <div class="w9-rules" data-reveal><div class="w9-rule"><p><span>если</span>Predictability выросла только из-за снижения плана</p><p><span>то</span>Не успех: сверяем абсолютные SP исходного плана</p></div><div class="w9-rule"><p><span>если</span>Edmondson вырос, а идей на ретро нет</p><p><span>то</span>H6 не снята: проверяем судьбу последнего предложения</p></div><div class="w9-rule"><p><span>если</span>Два спринта выше 80%, качество и нагрузка в норме</p><p><span>то</span>Спрашиваем партнёра о решении по выезду, повторяем с новым дежурным</p></div><div class="w9-rule"><p><span>если</span>CFR выше 10% или сигнал истощения выше 50%</p><p><span>то</span>Останавливаем изменение или снимаем нагрузку</p></div></div>
+            <details class="w5-details" data-reveal><summary>Все 11 метрик с определениями и эскалацией</summary><div class="w5-table-wrap"><table class="w5-table w5-cmp"><thead><tr><th scope="col">Метрика</th><th scope="col">База → цель</th><th scope="col">Эскалация</th></tr></thead><tbody>
+<tr><td data-label="Метрика">Velocity · все завершённые SP</td><td data-label="База → цель">32 SP, σ = 4 → без цели</td><td data-label="Эскалация">дважды вне 28–36 SP — сверить оценки и доступность</td></tr>
+<tr><td data-label="Метрика">Predictability · SP исходного плана / взятые</td><td data-label="База → цель">78/120 = 65% → >80% дважды</td><td data-label="Эскалация">план упал >20% или дважды <65% — пересчитать прогноз</td></tr>
+<tr><td data-label="Метрика">Доля незапланированной работы</td><td data-label="База → цель">36/120 = 30% → ≤20%</td><td data-label="Эскалация">>30% дважды — разобрать входящие с операциями</td></tr>
+<tr><td data-label="Метрика">Cycle time · медиана, рабочие дни</td><td data-label="База → цель">5 → ≤5</td><td data-label="Эскалация">>6 дней дважды — возраст открытых задач</td></tr>
+<tr><td data-label="Метрика">Carry-over · незакрытые SP плана / взятые</td><td data-label="База → цель">42/120 = 35% → ≤20%</td><td data-label="Эскалация">>35% дважды — пересобрать план</td></tr>
+<tr><td data-label="Метрика">Change failure rate</td><td data-label="База → цель">3/30 = 10% → ≤10%</td><td data-label="Эскалация">>10% — остановить изменение</td></tr>
+<tr><td data-label="Метрика">Шкала Edmondson · медиана</td><td data-label="База → цель">4,0 из 7 → рост ≥0,5</td><td data-label="Эскалация">спад ≥0,5 — независимый фасилитатор</td></tr>
+<tr><td data-label="Метрика">Участники ретро</td><td data-label="База → цель">медиана 6 из 7</td><td data-label="Эскалация">≤4 дважды — сменить время</td></tr>
+<tr><td data-label="Метрика">Идеи ретро</td><td data-label="База → цель">0 → ≥2</td><td data-label="Эскалация">две пустые встречи — сменить формат</td></tr>
+<tr><td data-label="Метрика">Выполнение action items</td><td data-label="База → цель">1/2 = 50% → ≥80%</td><td data-label="Эскалация"><80% — оставить одно действие</td></tr>
+<tr><td data-label="Метрика">Сигнал истощения</td><td data-label="База → цель">9/18 = 50% → ≤50%</td><td data-label="Эскалация">>50% — разгрузить команду</td></tr>
+</tbody></table></div></details>
+          </div>
+
+          <div class="w5-block">
+            <div class="w5-head" data-reveal><span class="w5-step">Шаг 7</span><span class="w5-kind">Сверх задания</span><span class="w9-pg">PDF · с. 7</span><h3 class="w5-h">Чувствительность: сколько внеплана выдержит цель 80%</h3></div>
+            <p class="w5-p" data-reveal>Максимум Predictability = (40 × (1 − доля внеплана) − потери) / план SP. Подвигайте ползунки: формула та же, что в PDF и в scale.csv.</p>
+            <form class="w9-calc" data-reveal onsubmit="return false">
+              <div class="w9-calc-in">
+                <label><span>Доля внеплана <output data-o="u"> </output></span><input type="range" name="u" min="0" max="50" step="1" value="30"></label>
+                <label><span>Потери ёмкости <output data-o="l"> </output></span><input type="range" name="l" min="0" max="8" step="1" value="4"></label>
+                <label><span>План спринта <output data-o="p"> </output></span><input type="range" name="p" min="28" max="40" step="4" value="36"></label>
+              </div>
+              <div class="w9-calc-out" aria-live="polite">
+                <div class="w9-calc-big"> <small>максимум Predictability</small></div>
+                <div class="w9-calc-bar"><i></i><b title="цель 80%"></b></div>
+                <p class="w9-calc-msg"></p>
+              </div>
+            </form>
+            <div class="w9-two" data-reveal>
+              <div><div class="w5-table-wrap"><table class="w5-table w9-heat-t"><thead><tr><th scope="col">Доля внеплана</th><th scope="col">План 36 SP, потери 0</th><th scope="col">План 36 SP, потери 4 чел.-дн.</th></tr></thead><tbody><tr><td data-label="Доля внеплана"><b>15%</b></td><td class="w9-heat is-ok" style="--h:0.89" data-tip="Максимум Predictability 94,4%">94,4% ✓</td><td class="w9-heat is-ok" style="--h:0.67" data-tip="Максимум Predictability 83,3%">83,3% ✓</td></tr><tr><td data-label="Доля внеплана"><b>20%</b></td><td class="w9-heat is-ok" style="--h:0.78" data-tip="Максимум Predictability 88,9%">88,9% ✓</td><td class="w9-heat" style="--h:0.56" data-tip="Максимум Predictability 77,8%">77,8%</td></tr><tr><td data-label="Доля внеплана"><b>25%</b></td><td class="w9-heat is-ok" style="--h:0.67" data-tip="Максимум Predictability 83,3%">83,3% ✓</td><td class="w9-heat" style="--h:0.44" data-tip="Максимум Predictability 72,2%">72,2%</td></tr><tr><td data-label="Доля внеплана"><b>30%</b></td><td class="w9-heat" style="--h:0.56" data-tip="Максимум Predictability 77,8%">77,8%</td><td class="w9-heat" style="--h:0.33" data-tip="Максимум Predictability 66,7%">66,7%</td></tr><tr><td data-label="Доля внеплана"><b>40%</b></td><td class="w9-heat" style="--h:0.33" data-tip="Максимум Predictability 66,7%">66,7%</td><td class="w9-heat" style="--h:0.11" data-tip="Максимум Predictability 55,6%">55,6%</td></tr></tbody></table></div></div>
+              <div class="w9-panel">
+                <p class="w9-panel-h">Стресс-сценарий, человеко-дни <span>Predictability 25%</span></p>
+                <div class="w9-wf"><div class="w9-wf-row"><span>Ёмкость спринта</span><div class="w9-wf-track"><i class="is-plan" style="left:0.0%;width:100.0%"></i></div><b>40</b></div><div class="w9-wf-row"><span>Разработчик недоступен</span><div class="w9-wf-track"><i class="is-loss" style="left:80.0%;width:20.0%"></i></div><b>−8</b></div><div class="w9-wf-row"><span>Внеплан уровня B3</span><div class="w9-wf-track"><i class="is-unpl" style="left:40.0%;width:40.0%"></i></div><b>−16</b></div><div class="w9-wf-row"><span>Инциденты 3 → 6</span><div class="w9-wf-track"><i class="is-unpl" style="left:32.5%;width:7.5%"></i></div><b>−3</b></div><div class="w9-wf-row"><span>Потери ёмкости</span><div class="w9-wf-track"><i class="is-loss" style="left:22.5%;width:10.0%"></i></div><b>−4</b></div><div class="w9-wf-row"><span>Остаётся на план</span><div class="w9-wf-track"><i class="is-plan" style="left:0.0%;width:22.5%"></i></div><b>9 из 36 SP</b></div></div>
+                <p class="w9-legend"><span><i class="is-plan"></i>ёмкость и остаток на план</span><span><i class="is-unpl"></i>внеплан</span><span><i class="is-loss"></i>недоступность и потери</span></p>
+                <p class="w5-muted" style="margin-top:8px">Разрыв 27 чел.-дн. При нулевом резерве веха сдвигается на 0–8,44 рабочего дня. PM снимает 27 SP или согласует перенос с CPO, сохраняя приёмку QA.</p>
+              </div>
             </div>
+            <p class="w5-next" data-reveal><b>Честное ограничение.</b> σ = 4 SP посчитана по тем же трём спринтам, где идёт спад, поэтому полоса 28–36 SP — ориентир для дашборда, а не проверка тренда: по трём точкам тренд от колебаний статистически не отличить. Решения принимаются по Predictability и доле внеплана. Все уровни B1–B3 и S1–S5 условные.</p>
+          </div>
+
+          <div class="w5-block">
+            <div class="w5-head" data-reveal><span class="w5-step">Шаг 8</span><span class="w5-kind">Сверх задания</span><span class="w9-pg">PDF · с. 8, 11</span><h3 class="w5-h">Ситуации 1 и 3, источники и проверяемость</h3></div>
             <div class="w5-nnl" data-reveal>
-              <div class="w5-card"><span class="w5-when">Ретро · 45 минут</span><p class="w5-card-p">Прошлые пункты (5) → тихая анонимная запись идей (7) → таймлайн спринта по карточкам (10) → 1-2-4-All (10) → голосование точками (5) → не больше двух действий с владельцем, сроком и признаком результата (8).</p></div>
-              <div class="w5-card"><span class="w5-when">Безопасность</span><p class="w5-card-p">PM говорит последним. Фасилитатор меняется каждый спринт. Итог опроса показываем при ≥5 ответах, без имён и цитат. Velocity не служит оценкой человека.</p></div>
-              <div class="w5-card"><span class="w5-when">RACI</span><p class="w5-card-p">План и блокировки — A PM, R техлид. Срочный запрос — A PM, R дежурный. Стоп при критичном сбое — A техлид. Сдвиг вехи за пределы резерва — A CPO.</p></div>
+              <div class="w5-card"><span class="w5-when">Ситуация 1</span><p class="w5-card-p"><b>Разработчики агрессивно отвечают QA.</b> Останавливаю выпад сразу, говорю со сторонами отдельно, разбираю один дефект: ожидаемое поведение, воспроизведение, решение, владелец. Метрики: время до ответа QA, доля замечаний с решением (порог 90%), повторные открытия.</p></div>
+              <div class="w5-card"><span class="w5-when">Ситуация 3</span><p class="w5-card-p"><b>Старожилы устали от обучения трёх новичков.</b> Бюджет часов наставничества — в план и цели старожила, ротация бадди, часы вопросов, onboarding-документ. Метрики: дни до первой самостоятельной задачи, часы помощи против бюджета.</p></div>
+              <div class="w5-card"><span class="w5-when">Метки статуса</span><p class="w5-card-p">Каждый абзац PDF помечен: <b>[факт]</b> из кейса, <b>[иллюстрация]</b> условная модель, <b>[гипотеза]</b>, <b>[допущение]</b>, <b>[план]</b>. Читатель видит, где данные, а где предположение.</p></div>
             </div>
-          </div>
-
-          <div class="w5-block">
-            <div class="w5-head" data-reveal><span class="w5-step">Шаг 4</span><span class="w5-kind">Основное задание</span><h3 class="w5-h">Отслеживание: шесть сигналов и правила чтения</h3></div>
-            <div class="w5-table-wrap" data-reveal>
-              <table class="w5-table w5-cmp">
-                <thead><tr><th scope="col">Сигнал</th><th scope="col">База → цель</th><th scope="col">Когда смотрим</th></tr></thead>
-                <tbody>
-                  <tr><td data-label="Сигнал">Predictability · SP исходного плана / взятые SP</td><td data-label="База → цель">78/120 = 65% → >80% дважды</td><td data-label="Когда смотрим">Конец спринта</td></tr>
-                  <tr><td data-label="Сигнал">Доля незапланированной работы</td><td data-label="База → цель">36/120 = 30% → ≤20%</td><td data-label="Когда смотрим">Каждый спринт</td></tr>
-                  <tr><td data-label="Сигнал">Потери ёмкости</td><td data-label="База → цель">0 / 2 / 4 чел.-дн. → ≤2 за спринт</td><td data-label="Когда смотрим">После сверки учёта времени</td></tr>
-                  <tr><td data-label="Сигнал">Change failure rate</td><td data-label="База → цель">3/30 = 10% → ≤10%</td><td data-label="Когда смотрим">Каждая выкладка</td></tr>
-                  <tr><td data-label="Сигнал">Идеи ретро / выполнение action items</td><td data-label="База → цель">0 идей / 1 из 2 → ≥2 идеи / ≥80% в срок</td><td data-label="Когда смотрим">Каждое ретро</td></tr>
-                  <tr><td data-label="Сигнал">Шкала Edmondson, медиана</td><td data-label="База → цель">4,0 из 7 → рост ≥0,5</td><td data-label="Когда смотрим">До S1 и в конце S5</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="w5-next" data-reveal><b>Правило чтения.</b> Если Predictability выросла только из-за снижения плана, а принятый результат прежний, это не успех. Если шкала Edmondson выросла, а идей на ретро нет, H6 не снята. Два спринта выше 80% при прежнем качестве — спрашиваем партнёра, помогло ли это решению о выезде.</p>
-          </div>
-
-          <div class="w5-block">
-            <div class="w5-head" data-reveal><span class="w5-step">Шаг 5</span><span class="w5-kind">Сверх задания</span><h3 class="w5-h">Чувствительность и стресс-сценарий</h3></div>
-            <p class="w5-p" data-reveal>При 40 чел.-дн. и калибровке 1 чел.-дн./SP максимум Predictability = min(100%, (40 × (1 − доля внеплана) − потери) / план SP). Отсюда видно, сколько внеплана может выдержать цель 80%.</p>
-            <div class="w5-table-wrap" data-reveal>
-              <table class="w5-table w5-cmp">
-                <thead><tr><th scope="col">Доля внеплана</th><th scope="col">План 36 SP, потери 0</th><th scope="col">План 36 SP, потери 4 чел.-дн.</th></tr></thead>
-                <tbody>
-                  <tr><td data-label="Доля внеплана">15%</td><td data-label="План 36 SP, потери 0">94,4%</td><td data-label="План 36 SP, потери 4 чел.-дн.">83,3%</td></tr>
-                  <tr><td data-label="Доля внеплана">20%</td><td data-label="План 36 SP, потери 0">88,9%</td><td data-label="План 36 SP, потери 4 чел.-дн.">77,8%</td></tr>
-                  <tr><td data-label="Доля внеплана">25%</td><td data-label="План 36 SP, потери 0">83,3%</td><td data-label="План 36 SP, потери 4 чел.-дн.">72,2%</td></tr>
-                  <tr><td data-label="Доля внеплана">30%</td><td data-label="План 36 SP, потери 0">77,8%</td><td data-label="План 36 SP, потери 4 чел.-дн.">66,7%</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="w5-next" data-reveal><b>Стресс.</b> Один разработчик недоступен (ёмкость 40 → 32 чел.-дн.), инциденты удваиваются с 3 до 6. На план остаётся 32 − 19 − 4 = 9 SP из 36, Predictability 25%, разрыв 27 чел.-дн. — сдвиг вехи от 0 до 8,44 рабочего дня. PM снимает 27 SP или согласует перенос с CPO, сохраняя приёмку QA.</p>
-            <p class="w5-muted" data-reveal>Ограничение: σ = 4 SP посчитана по тем же трём спринтам, где идёт спад, поэтому полоса 28–36 SP — ориентир для дашборда, а не проверка тренда. По трём точкам тренд от колебаний статистически не отличить, поэтому решения принимаются по Predictability и доле внеплана. Все уровни B1–B3 и S1–S5 условные: это макет дашборда, а не данные команды.</p>
-          </div>
-
-          <div class="w5-block">
-            <div class="w5-head" data-reveal><span class="w5-step">Шаг 6</span><span class="w5-kind">Сверх задания</span><h3 class="w5-h">Ситуации 1 и 3 из того же задания</h3></div>
-            <div class="w5-nnl" data-reveal>
-              <div class="w5-card"><span class="w5-when">Ситуация 1</span><p class="w5-card-p">Разработчики агрессивно отвечают QA. Останавливаю выпад сразу, говорю со сторонами отдельно и разбираю один дефект: ожидаемое поведение, воспроизведение, решение, владелец. Слежу за временем до ответа QA и долей замечаний с решением (порог 90%).</p></div>
-              <div class="w5-card"><span class="w5-when">Ситуация 3</span><p class="w5-card-p">Старожилы устали от обучения трёх новичков. Бюджет часов наставничества вношу в план и цели старожила, ввожу ротацию бадди и часы вопросов. Слежу за днями до первой самостоятельной задачи и за нагрузкой наставников.</p></div>
-              <div class="w5-card"><span class="w5-when">Проверяемость</span><p class="w5-card-p">20 источников с DOI, данные в CSV, графики пересобираются analysis.py. verify.py сверяет каждую цифру README с DOCX и PDF, а --self-test доказывает, что проверка ловит подмены.</p></div>
+            <p class="w9-sub" data-reveal>Опора: 20 источников в четырёх областях</p>
+            <div class="w9-srcs" data-reveal><div class="w9-src"><b>8</b><p>Безопасность, команда и ретро<small>Edmondson 1999 · Project Aristotle · Scrum Guide 2020 · Derby & Larsen · Flanagan 1954 · 1-2-4-All · Singhal 2020 · O’Donovan 2020</small></p></div><div class="w9-src"><b>5</b><p>Метрики разработки<small>Campbell 1979 · Strathern 1997 · SPACE 2021 · Accelerate 2018 · DORA</small></p></div><div class="w9-src"><b>4</b><p>Нагрузка и конфликты<small>Maslach & Leiter 2016 · De Dreu & Weingart 2003 · de Wit 2012 · Yuan 2026</small></p></div><div class="w9-src"><b>3</b><p>Адаптация и оценка вмешательства<small>Bauer 2010 · Brooks 1995 · Lopez Bernal 2017</small></p></div></div>
+            <p class="w9-sub" data-reveal>Конвейер проверки: каждая цифра пересчитывается</p>
+            <div class="w9-pipe" data-reveal><div class="w9-pipe-i"><code>analysis.py</code><span>сводки и 4 графика из CSV</span></div><span class="w9-pipe-arrow" aria-hidden="true">→</span><div class="w9-pipe-i"><code>build_documents.py</code><span>README → DOCX → PDF</span></div><span class="w9-pipe-arrow" aria-hidden="true">→</span><div class="w9-pipe-i"><code>verify.py</code><span>PASS: тексты, таблицы, 31 ссылка</span></div><span class="w9-pipe-arrow" aria-hidden="true">→</span><div class="w9-pipe-i"><code>--self-test</code><span>12/12 подмен отклонено</span></div></div>
+            <div class="w5-links" data-reveal>
+              <a href="https://github.com/memodlike/Mid-to-Senior-Product-Manager-AI-Powered/raw/main/Week9_easy_TeamManagement/Karimov_Muhamedzhan_Week9_TeamManagement.pdf" target="_blank" rel="noopener noreferrer" class="w5-btn" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Скачать PDF · 11 страниц</a>
+              <a href="https://github.com/memodlike/Mid-to-Senior-Product-Manager-AI-Powered/tree/main/Week9_easy_TeamManagement" target="_blank" rel="noopener noreferrer" class="w5-btn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>Решение на GitHub</a>
+              <a href="https://github.com/memodlike/Mid-to-Senior-Product-Manager-AI-Powered/blob/main/Week9_easy_TeamManagement/research.md" target="_blank" rel="noopener noreferrer" class="w5-btn">Обзор 20 источников</a>
+              <a href="https://github.com/memodlike/Mid-to-Senior-Product-Manager-AI-Powered/blob/main/Week9_easy_TeamManagement/sprints.csv" target="_blank" rel="noopener noreferrer" class="w5-btn">Спринты в CSV</a>
+              <a href="https://github.com/memodlike/Mid-to-Senior-Product-Manager-AI-Powered/blob/main/Week9_easy_TeamManagement/verification.txt" target="_blank" rel="noopener noreferrer" class="w5-btn">Протокол проверки</a>
+              <a href="#w8-l3" class="w5-btn">Бэклог из 8.3</a>
             </div>
           </div>
         </div>
       </div>
+      <script>
+        (function () {
+          var sec = document.getElementById('w9-l1');
+          if (!sec) return;
+          var tip = sec.querySelector('.w9-tip'), txt = tip.firstChild;
+          function show(t) {
+            var r = t.getBoundingClientRect();
+            txt.data = t.getAttribute('data-tip');
+            tip.hidden = false;
+            var w = tip.offsetWidth, x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
+            var y = r.top - tip.offsetHeight - 8; if (y < 8) y = r.bottom + 8;
+            tip.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
+          }
+          function on(e) { var t = e.target.closest && e.target.closest('[data-tip]'); if (t && sec.contains(t)) show(t); else tip.hidden = true; }
+          sec.addEventListener('pointerover', on);
+          sec.addEventListener('focusin', on);
+          sec.addEventListener('pointerleave', function () { tip.hidden = true; });
+          window.addEventListener('scroll', function () { tip.hidden = true; }, { passive: true });
+          var f = sec.querySelector('.w9-calc');
+          if (!f) return;
+          var u = f.querySelector('[name=u]'), l = f.querySelector('[name=l]'), p = f.querySelector('[name=p]');
+          var ou = f.querySelector('[data-o=u]').firstChild, ol = f.querySelector('[data-o=l]').firstChild, op = f.querySelector('[data-o=p]').firstChild;
+          var big = f.querySelector('.w9-calc-big').firstChild, bar = f.querySelector('.w9-calc-bar'), fill = bar.querySelector('i');
+          var msg = f.querySelector('.w9-calc-msg');
+          function fmt(x) { return (Math.round(x * 10) / 10).toString().replace('.', ','); }
+          function calc() {
+            var uu = +u.value / 100, ll = +l.value, pp = +p.value;
+            var v = Math.round(Math.max(0, Math.min(100, 100 * (40 * (1 - uu) - ll) / pp)) * 10) / 10;
+            var lim = Math.max(0, 100 * (1 - (0.8 * pp + ll) / 40));
+            ou.data = u.value + '%'; ol.data = ll + ' чел.-дн.'; op.data = pp + ' SP';
+            big.data = fmt(v) + '%';
+            fill.style.width = v + '%';
+            bar.classList.toggle('is-low', v <= 80);
+            msg.innerHTML = (v > 80 ? '<b>Цель 80% достижима.</b> ' : '<b>Цель 80% недостижима</b> даже при идеальной работе. ')
+              + 'При плане ' + pp + ' SP и потерях ' + ll + ' чел.-дн. внеплан должен быть ниже ' + fmt(lim) + '%.';
+          }
+          f.addEventListener('input', calc);
+          calc();
+        })();
+      </script>
     </section>
 
 
