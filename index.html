@@ -1822,7 +1822,7 @@
       z-index: 2;
     }
     html[data-theme="dark"] .dock-item[style*="var(--ink)"]:hover { color: #000000; }
-    .dock-item:has(+ .dock-item:hover), .dock-item:hover + .dock-item { transform: translateY(-1px) scale(1.1); }
+    .dock-item.is-near { transform: translateY(-1px) scale(1.1); }
     .dock-item::after {
       content: attr(data-label);
       position: absolute;
@@ -1853,6 +1853,79 @@
     @media (prefers-reduced-motion: reduce) {
       .dock-item { animation: none; transition: background-color 0.2s ease, color 0.2s ease; }
       .dock-item:hover, .dock-item:focus-visible { transform: none; }
+    }
+
+    /* Подсказка дока: живёт вне шапки (у шапки contain: paint), позиция задаётся JS */
+    .dock-item::after { content: none; display: none; }
+    .dock-tip {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 130;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px 6px 9px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 12.5px;
+      line-height: 16px;
+      font-weight: 600;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(var(--tx, 0px), var(--ty, 0px)) translateY(-6px) scale(0.94);
+      transform-origin: var(--ax, 50%) 0;
+      box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.16s ease, transform 0.32s cubic-bezier(.3, 1.45, .5, 1), background-color 0.2s ease, visibility 0s linear 0.16s;
+    }
+    .dock-tip::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: var(--ax, 50%);
+      width: 9px;
+      height: 9px;
+      margin-left: -4.5px;
+      background: inherit;
+      border-radius: 2px;
+      transform: rotate(45deg);
+    }
+    .dock-tip.is-on {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(var(--tx, 0px), var(--ty, 0px));
+      transition: opacity 0.16s ease, transform 0.32s cubic-bezier(.3, 1.45, .5, 1), background-color 0.2s ease, visibility 0s;
+    }
+    .dock-tip.is-ok { background: #0F8A63; color: #FFFFFF; }
+    .dock-tip.is-go .dock-tip-ico svg { animation: dock-go 0.55s cubic-bezier(.3, 1.4, .5, 1); }
+    @keyframes dock-go { 0% { transform: translate(-4px, 4px); opacity: 0; } 60% { transform: translate(2px, -2px); opacity: 1; } 100% { transform: none; } }
+    .dock-tip-ico { display: inline-flex; width: 14px; height: 14px; flex-shrink: 0; }
+    .dock-tip-ico svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .dock-tip-ico .is-draw { stroke-dasharray: 22; stroke-dashoffset: 22; animation: dock-draw 0.38s 0.08s cubic-bezier(.4, 0, .2, 1) forwards; }
+    .dock-tip-sub { font-weight: 500; opacity: 0.82; }
+    .dock-tip.is-swap .dock-tip-txt { animation: dock-txt 0.26s cubic-bezier(.2, .7, .2, 1); }
+    @keyframes dock-txt { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    @keyframes dock-draw { to { stroke-dashoffset: 0; } }
+    .dock-item .dock-check { position: absolute; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+    .dock-item .dock-check path { stroke-dasharray: 22; stroke-dashoffset: 22; }
+    .dock-item.is-copied { background: #0F8A63; color: #FFFFFF; animation: dock-pop 0.42s cubic-bezier(.3, 1.6, .5, 1); }
+    .dock-item.is-copied > svg:not(.dock-check) { opacity: 0; transform: scale(0.4); transition: opacity 0.12s ease, transform 0.2s ease; }
+    .dock-item.is-copied .dock-check { opacity: 1; }
+    .dock-item.is-copied .dock-check path { animation: dock-draw 0.4s 0.06s cubic-bezier(.4, 0, .2, 1) forwards; }
+    .dock-item.is-tap { animation: dock-tap 0.45s cubic-bezier(.3, 1.6, .5, 1); }
+    @keyframes dock-pop { 0% { transform: scale(0.82); } 55% { transform: scale(1.22); } 100% { transform: scale(1.08); } }
+    @keyframes dock-tap { 0% { transform: scale(0.84); } 60% { transform: translateY(-3px) scale(1.2); } 100% { transform: translateY(-2px) scale(1.12); } }
+    @media (hover: none) {
+      .dock-item:hover:not(.is-copied):not(.is-tap) { transform: none; background: transparent; color: var(--muted); box-shadow: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dock-tip, .dock-tip.is-on { transform: translate(var(--tx, 0px), var(--ty, 0px)); transition: opacity 0.16s ease, visibility 0s; }
+      .dock-item.is-copied, .dock-item.is-tap, .dock-tip.is-swap .dock-tip-txt { animation: none; }
+      .dock-tip-ico .is-draw, .dock-item.is-copied .dock-check path { animation: none; stroke-dashoffset: 0; }
+      .dock-tip.is-go .dock-tip-ico svg { animation: none; }
     }
 
     /* Переключатель темы: ползунок */
@@ -10821,34 +10894,119 @@
 </script>
 <script>
 (function () {
-  var items = document.querySelectorAll('.dock-item[data-copy]');
+  var dock = document.querySelector('.contact-dock');
+  if (!dock) return;
+  var items = Array.prototype.slice.call(dock.querySelectorAll('.dock-item'));
+  var ICON = {
+    go: '<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>',
+    copy: '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>',
+    ok: '<svg viewBox="0 0 24 24"><path class="is-draw" d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+  };
+  var tip = document.createElement('div');
+  tip.className = 'dock-tip';
+  tip.setAttribute('role', 'status');
+  tip.setAttribute('aria-live', 'polite');
+  tip.innerHTML = '<span class="dock-tip-ico" aria-hidden="true"></span><span class="dock-tip-txt"></span>';
+  document.body.appendChild(tip);
+  var ico = tip.firstChild, txt = tip.lastChild;
+  var current = null, hideTimer = null, lockUntil = 0;
+
+  function place(el) {
+    var r = el.getBoundingClientRect(), d = dock.getBoundingClientRect();
+    var cx = r.left + r.width / 2, w = tip.offsetWidth;
+    var x = Math.min(Math.max(8, cx - w / 2), window.innerWidth - w - 8);
+    tip.style.setProperty('--tx', Math.round(x) + 'px');
+    tip.style.setProperty('--ty', Math.round(d.bottom + 10) + 'px');
+    tip.style.setProperty('--ax', Math.round(Math.min(Math.max(12, cx - x), w - 12)) + 'px');
+  }
+  function show(el, kind, html, ms) {
+    clearTimeout(hideTimer);
+    var swap = tip.classList.contains('is-on') && current === el;
+    current = el;
+    tip.classList.remove('is-ok', 'is-go', 'is-swap');
+    if (kind === 'ok') tip.classList.add('is-ok');
+    if (kind === 'go') tip.classList.add('is-go');
+    ico.innerHTML = kind === 'ok' ? ICON.ok : (el.hasAttribute('data-copy') ? ICON.copy : ICON.go);
+    txt.innerHTML = html;
+    if (swap) { void tip.offsetWidth; tip.classList.add('is-swap'); }
+    place(el);
+    tip.classList.add('is-on');
+    if (ms) hideTimer = setTimeout(hide, ms);
+  }
+  function hide() {
+    if (Date.now() < lockUntil) return;
+    tip.classList.remove('is-on');
+    current = null;
+  }
+  function near(el, on) {
+    var i = items.indexOf(el);
+    [items[i - 1], items[i + 1]].forEach(function (n) { if (n) n.classList.toggle('is-near', on); });
+  }
+  function label(el) {
+    return el.hasAttribute('data-copy') ? 'Скопировать почту' : el.getAttribute('data-label');
+  }
+  function replay(el, cls) {
+    el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+  }
+
   items.forEach(function (el) {
-    var email = el.getAttribute('data-copy');
-    var base = el.getAttribute('data-label');
-    var timer = null;
-    function ok() {
-      el.setAttribute('data-label', 'Скопировано');
-      el.classList.add('is-copied');
-      clearTimeout(timer);
-      timer = setTimeout(function () { el.setAttribute('data-label', base); el.classList.remove('is-copied'); }, 1500);
+    var copy = el.getAttribute('data-copy');
+    if (copy && !el.querySelector('.dock-check')) {
+      el.insertAdjacentHTML('beforeend', '<svg class="dock-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>');
     }
-    function fb() {
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = email; ta.setAttribute('readonly', '');
-        ta.style.position = 'absolute'; ta.style.left = '-9999px';
-        document.body.appendChild(ta); ta.select();
-        var done = document.execCommand('copy');
-        document.body.removeChild(ta);
-        if (done) ok(); else window.location.href = 'mailto:' + email;
-      } catch (e) { window.location.href = 'mailto:' + email; }
-    }
-    el.addEventListener('click', function (e) {
-      e.preventDefault();
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(email).then(ok).catch(fb);
-      else fb();
+    el.addEventListener('pointerenter', function (e) {
+      near(el, true);
+      if (Date.now() < lockUntil && current !== el) lockUntil = 0;
+      if (Date.now() >= lockUntil) show(el, '', label(el), e.pointerType === 'touch' ? 1400 : 0);
     });
+    el.addEventListener('pointerleave', function () {
+      near(el, false);
+      if (current === el) hideTimer = setTimeout(hide, 120);
+    });
+    el.addEventListener('focus', function () { show(el, '', label(el), 0); });
+    el.addEventListener('blur', function () { if (current === el) hide(); });
+
+    if (copy) {
+      var timer = null;
+      var ok = function () {
+        replay(el, 'is-copied');
+        clearTimeout(timer);
+        timer = setTimeout(function () { el.classList.remove('is-copied'); }, 1700);
+        lockUntil = Date.now() + 1700;
+        show(el, 'ok', 'Скопировано <span class="dock-tip-sub">· ' + copy + '</span>', 1800);
+      };
+      var openMail = function () {
+        lockUntil = Date.now() + 1200;
+        show(el, 'go', 'Открываю почту…', 1300);
+        window.location.href = 'mailto:' + copy;
+      };
+      var fb = function () {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = copy; ta.setAttribute('readonly', '');
+          ta.style.position = 'absolute'; ta.style.left = '-9999px';
+          document.body.appendChild(ta); ta.select();
+          var done = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (done) ok(); else openMail();
+        } catch (err) { openMail(); }
+      };
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(copy).then(ok).catch(fb);
+        else fb();
+      });
+    } else {
+      el.addEventListener('click', function () {
+        replay(el, 'is-tap');
+        setTimeout(function () { el.classList.remove('is-tap'); }, 500);
+        lockUntil = Date.now() + 1100;
+        show(el, 'go', 'Открываю ' + el.getAttribute('data-label') + '…', 1200);
+      });
+    }
   });
+  window.addEventListener('scroll', function () { if (Date.now() >= lockUntil) hide(); }, { passive: true });
+  window.addEventListener('resize', function () { if (current) place(current); }, { passive: true });
 })();
 </script>
 <script>
