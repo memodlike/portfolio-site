@@ -76,6 +76,12 @@
     "hasPart": [
       {
         "@type": "DigitalDocument",
+        "name": "Команда из 9.1 растёт с 7 до 13 человек: схема, ответственность, риски и практики",
+        "url": "#w9-l2",
+        "description": "Две команды по результату с общей целью R/N = A/N × R/A, роли и матрица решений на 12 строк, девять рисков роста с порогами и владельцами, ритм встреч в пределах 10% времени, адаптация 30-60-90, практики вовлечённости, метрики SPACE и DORA."
+      },
+      {
+        "@type": "DigitalDocument",
         "name": "Jabu: velocity падает, ретро молчит — диагностика до действий",
         "url": "#w9-l1",
         "description": "Девять гипотез в трёх ветвях, вопросы о конкретных эпизодах, шесть мер с правилом остановки, шесть сигналов отслеживания, анализ чувствительности Predictability и стресс-сценарий."
@@ -2804,6 +2810,7 @@
           <a href="#w7-l2" class="solution-btn" data-task-id="w7-l2" title="Неделя 7, Уровень 2: Discovery-спринт в Jira — продакт, дизайнер и UX-исследователь (Jabu)">7.2</a>
           <a href="#w8-l3" class="solution-btn" data-task-id="w8-l3" title="Неделя 8, Уровень 3: Приоритизация Discovery-задач по Impact/Effort в Jira (Jabu)">8.3</a>
           <a href="#w9-l1" class="solution-btn" data-task-id="w9-l1" title="Неделя 9, Уровень 1: Velocity падает, ретро молчит — диагностика до действий (Jabu)">9.1</a>
+          <a href="#w9-l2" class="solution-btn" data-task-id="w9-l2" title="Неделя 9, Уровень 2: Команда из 9.1 растёт с 7 до 13 человек — схема, ответственность, риски и практики">9.2</a>
           <span class="solutions-sep" aria-hidden="true"></span>
           <a href="#case-claims" class="solution-btn solution-btn-case" data-task-id="case-claims" aria-label="Кейс Claim Status Assistant" title="Отдельный технический кейс: Claim Status Assistant"><svg class="solution-case-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.3-2.9 7.6-7 9.5-4.1-1.9-7-5.2-7-9.5V6l7-3z"/><path d="M9 12.2l2.1 2.1L15.2 10"/></svg><span class="solution-case-text">Claims</span></a>
         </div>
@@ -2823,7 +2830,7 @@
               <a href="#w6-l3" class="week-tick has-work" title="Неделя 6: Jobs-to-be-Done in Action Part 2">6</a>
               <a href="#w7-l1" class="week-tick has-work" title="Неделя 7: Customer Discovery Process Part 1">7</a>
               <a href="#w8-l3" class="week-tick has-work" title="Неделя 8: Customer Discovery Process Part 2">8</a>
-              <a href="#w9-l1" class="week-tick has-work is-current" title="Неделя 9: Team Management as a CPO Part 1 (сейчас)">9</a>
+              <a href="#w9-l2" class="week-tick has-work is-current" title="Неделя 9: Team Management as a CPO Part 1 (сейчас)">9</a>
               <span class="week-tick is-future" title="Недели 10–26: Материалы ещё закрыты">10…26</span>
             </div>
           </noscript>
@@ -2831,7 +2838,7 @@
         </div>
         <div class="week-caption-strip" id="weekCaption" aria-live="polite">
           <span class="week-caption-dot"></span>
-          <span class="week-caption-text" id="weekCaptionText">Неделя 9 (7 – 13 дек 2026) · Готово к сдаче: 9.1 · Изучается: модуль 9 (сейчас)</span>
+          <span class="week-caption-text" id="weekCaptionText">Неделя 9 (7 – 13 дек 2026) · Готово к сдаче: 9.1, 9.2 · Изучается: модуль 9 (сейчас)</span>
         </div>
       </div>
     </div>
@@ -2874,12 +2881,12 @@
 
       <!-- 3 HERO STATS AS INTERACTIVE TILES -->
       <div class="hero-stats-grid">
-        <div class="hero-stat-tile" data-reveal data-scroll-to="w9-l1" role="button" tabindex="0" aria-label="Перейти к 14 решениям">
-          <div class="hero-stat-val">14 решений</div>
-          <div class="hero-stat-label">В портфолио (13 заданий курса + 1 кейс)</div>
+        <div class="hero-stat-tile" data-reveal data-scroll-to="w9-l2" role="button" tabindex="0" aria-label="Перейти к 15 решениям">
+          <div class="hero-stat-val">15 решений</div>
+          <div class="hero-stat-label">В портфолио (14 заданий курса + 1 кейс)</div>
         </div>
-        <div class="hero-stat-tile" data-reveal data-scroll-to="w9-l1" role="button" tabindex="0" aria-label="Перейти к 13 заданиям курса">
-          <div class="hero-stat-val">13 заданий курса</div>
+        <div class="hero-stat-tile" data-reveal data-scroll-to="w9-l2" role="button" tabindex="0" aria-label="Перейти к 14 заданиям курса">
+          <div class="hero-stat-val">14 заданий курса</div>
           <div class="hero-stat-label">Product Masters (недели 1–9)</div>
         </div>
         <div class="hero-stat-tile" data-reveal data-scroll-to="case-claims" role="button" tabindex="0" aria-label="Перейти к кейсу в страховании">
@@ -2894,6 +2901,344 @@
   <main id="main-content">
 
     <a id="week-9" class="task-anchor-alias" aria-hidden="true"></a>
+    <!-- ==================================================================
+         РЕШЕНИЕ: НЕДЕЛЯ 9 L2 (Команда из 9.1 растёт с 7 до 13 человек)
+         ================================================================== -->
+    <section class="work-section w5 w9" id="w9-l2" aria-labelledby="title-w9-l2">
+      
+<style>
+  #w9-l2 { --w9-plan: #0F8A63; --w9-unpl: #D08A35; --w9-loss: #7383D9; --w92-old: #22303C; --w92-m4: #0B7354; --w92-m5: #D08A35; --w92-m6: #5A68C4; --w92-a: #0B7354; }
+  html[data-theme="dark"] #w9-l2 { --w9-plan: #34AE83; --w9-unpl: #CF8C36; --w9-loss: #7487E6; --w92-old: #DCE3EA; --w92-m4: #34AE83; --w92-m5: #CF8C36; --w92-m6: #8D9BEA; --w92-a: #34AE83; }
+  @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) #w9-l2 { --w9-plan: #34AE83; --w9-unpl: #CF8C36; --w9-loss: #7487E6; --w92-old: #DCE3EA; --w92-m4: #34AE83; --w92-m5: #CF8C36; --w92-m6: #8D9BEA; --w92-a: #34AE83; } }
+  #w9-l2 .w92-org { background: var(--mist); border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  #w9-l2 .w92-cpo { background: var(--ink); color: var(--paper); border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+  #w9-l2 .w92-cpo b { font-family: var(--font-display); font-size: 16px; line-height: 22px; }
+  #w9-l2 .w92-cpo span { font-size: 13px; line-height: 18px; opacity: .85; }
+  #w9-l2 .w92-cpo code, #w9-l2 .w92-team-m code { font-family: var(--font-mono); font-weight: 700; }
+  #w9-l2 .w92-teams { display: grid; grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr); gap: 10px; align-items: stretch; }
+  #w9-l2 .w92-team { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--forest); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  #w9-l2 .w92-team-h { margin: 0; display: flex; justify-content: space-between; align-items: baseline; font-family: var(--font-display); font-size: 18px; line-height: 24px; font-weight: 600; color: var(--ink); }
+  #w9-l2 .w92-team-h b { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--forest); border: 1px solid var(--forest); border-radius: 999px; padding: 0 9px; }
+  #w9-l2 .w92-team-h b::after { content: " чел."; font-weight: 400; }
+  #w9-l2 .w92-team-m { margin: 0; font-size: 13.5px; line-height: 19px; color: var(--ink); }
+  #w9-l2 .w92-team-f { margin: auto 0 0; font-size: 12px; line-height: 17px; color: var(--muted); }
+  #w9-l2 .w92-chips { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; }
+  #w9-l2 .w92-chip { border-radius: 10px; padding: 6px 9px; display: flex; flex-direction: column; gap: 1px; color: #FFFFFF; min-width: 0; }
+  #w9-l2 .w92-chip b { font-family: var(--font-mono); font-size: 13px; line-height: 17px; }
+  #w9-l2 .w92-chip span { font-size: 11px; line-height: 14px; opacity: .9; overflow-wrap: anywhere; }
+  #w9-l2 .w92-chip.is-old { background: var(--w92-old); color: var(--paper); }
+  #w9-l2 .w92-chip.is-m4 { background: var(--w92-m4); }
+  #w9-l2 .w92-chip.is-m5 { background: var(--w92-m5); color: #2B1A00; }
+  #w9-l2 .w92-chip.is-m6 { background: var(--w92-m6); }
+  html[data-theme="dark"] #w9-l2 .w92-chip.is-m4, html[data-theme="dark"] #w9-l2 .w92-chip.is-m6 { color: #0E1418; }
+  @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) #w9-l2 .w92-chip.is-m4, html:not([data-theme="light"]) #w9-l2 .w92-chip.is-m6 { color: #0E1418; } }
+  #w9-l2 .w92-link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; font-family: var(--font-mono); font-size: 10.5px; line-height: 14px; font-weight: 700; color: var(--forest); }
+  #w9-l2 .w92-link i { display: block; width: 100%; height: 2px; background: var(--forest); position: relative; }
+  #w9-l2 .w92-link i::after { content: ""; position: absolute; right: -1px; top: -4px; border: 5px solid transparent; border-left: 7px solid var(--forest); border-right: 0; }
+  #w9-l2 .w92-legend i.is-old { background: var(--w92-old); } #w9-l2 .w92-legend i.is-m4 { background: var(--w92-m4); }
+  #w9-l2 .w92-legend i.is-m5 { background: var(--w92-m5); } #w9-l2 .w92-legend i.is-m6 { background: var(--w92-m6); }
+  #w9-l2 .w92-formula { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  #w9-l2 .w92-formula div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 12.5px; line-height: 17px; color: var(--muted); }
+  #w9-l2 .w92-formula div span { display: block; font-family: var(--font-mono); font-size: 16px; font-weight: 700; color: var(--forest); }
+  #w9-l2 .w92-formula p { grid-column: 1 / -1; margin: 0; font-size: 13px; line-height: 19px; color: var(--muted); }
+  #w9-l2 .w92-formula code { display: inline-block; margin-right: 8px; font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--ink); background: var(--dew); border: 1px solid var(--forest); border-radius: 6px; padding: 2px 8px; }
+  #w9-l2 tr.is-pick td { background: var(--dew); }
+  #w9-l2 .w92-bar.is-wait { fill: var(--muted); opacity: .45; }
+  #w9-l2 .w92-bar.is-grow { fill: var(--w9-plan); }
+  #w9-l2 .w92-bar { outline: none; }
+  #w9-l2 .w9-legend i.w92-i-wait { background: var(--muted); opacity: .45; } #w9-l2 .w9-legend i.w92-i-grow { background: var(--w9-plan); }
+  #w9-l2 .w92-roles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  #w9-l2 .w92-role { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  #w9-l2 .w92-role p { margin: 0; }
+  #w9-l2 .w92-role-h { font-family: var(--font-display); font-size: 15px; line-height: 20px; font-weight: 600; color: var(--ink); }
+  #w9-l2 .w9-m-k span { min-width: 50px; }
+  #w9-l2 .w92-raci-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); outline: none; }
+  #w9-l2 .w92-raci-wrap:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+  #w9-l2 .w92-raci { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 12.5px; line-height: 17px; }
+  #w9-l2 .w92-raci th, #w9-l2 .w92-raci td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: center; }
+  #w9-l2 .w92-raci thead th { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); background: var(--mist); }
+  #w9-l2 .w92-raci tbody th { text-align: left; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  #w9-l2 .w92-raci tbody th, #w9-l2 .w92-raci thead th:first-child { position: sticky; left: 0; z-index: 1; text-align: left; background: var(--surface); box-shadow: 1px 0 0 var(--line); }
+  #w9-l2 .w92-raci thead th:first-child { background: var(--mist); }
+  #w9-l2 .w92-raci tbody tr:last-child th, #w9-l2 .w92-raci tbody tr:last-child td { border-bottom: 0; }
+  #w9-l2 .w92-raci td { font-family: var(--font-mono); font-weight: 700; }
+  #w9-l2 .w92-raci td.is-a { background: var(--w92-a); color: var(--paper); }
+  #w9-l2 .w92-raci td.is-r { background: var(--dew); color: var(--ink); }
+  #w9-l2 .w92-raci td.is-c { color: var(--ink); font-weight: 400; }
+  #w9-l2 .w92-raci td.is-i { color: var(--muted); font-weight: 400; opacity: .7; }
+  #w9-l2 .w9-legend i.w92-i-a { background: var(--w92-a); } #w9-l2 .w9-legend i.w92-i-r { background: var(--dew); border: 1px solid var(--forest); } #w9-l2 .w9-legend i.w92-i-c { background: var(--mist); border: 1px solid var(--line); }
+  #w9-l2 .w92-risks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  #w9-l2 .w92-risk { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--line); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  #w9-l2 .w92-risk.is-legacy { border-top-color: var(--accent-warm); }
+  #w9-l2 .w92-risk p { margin: 0; }
+  #w9-l2 .w92-risk-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  #w9-l2 .w92-risk-h b { font-family: var(--font-mono); font-size: 16px; color: var(--forest); }
+  #w9-l2 .w92-risk.is-legacy .w92-risk-h b, #w9-l2 .w92-risk.is-legacy .w92-risk-h span { color: var(--accent-warm-text); }
+  #w9-l2 .w92-risk-h span { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  #w9-l2 .w92-risk-t { font-size: 14.5px; line-height: 20px; font-weight: 600; color: var(--ink); }
+  #w9-l2 .w92-risk-s { font-size: 12.5px; line-height: 18px; color: var(--ink); background: var(--mist); border-radius: 8px; padding: 6px 9px; }
+  #w9-l2 .w92-risk-s span { font-family: var(--font-mono); font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+  #w9-l2 .w92-risk-s b { font-family: var(--font-mono); color: var(--forest); }
+  #w9-l2 .w92-risk-a { font-size: 13px; line-height: 19px; color: var(--ink); }
+  #w9-l2 .w92-risk-o { margin-top: auto !important; font-family: var(--font-mono); font-size: 11px; line-height: 15px; color: var(--muted); }
+  #w9-l2 .w92-budget { position: relative; display: flex; gap: 2px; height: 26px; background: var(--mist); border: 1px solid var(--line); border-radius: 8px; padding: 2px; }
+  #w9-l2 .w92-budget i { display: block; height: 100%; border-radius: 5px; outline: none; }
+  #w9-l2 .w92-budget i:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+  #w9-l2 .w92-budget b { position: absolute; right: -1px; top: -5px; bottom: -5px; width: 2px; background: var(--ink); }
+  #w9-l2 .w92-budget-ax { display: flex; justify-content: space-between; margin: 4px 0 10px; font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); }
+  #w9-l2 .w92-meet { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 18px; }
+  #w9-l2 .w92-meet li { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 2px 8px; align-items: baseline; font-size: 12.5px; line-height: 17px; }
+  #w9-l2 .w92-meet li i { width: 10px; height: 10px; border-radius: 3px; }
+  #w9-l2 .w92-meet li b { color: var(--ink); font-weight: 600; }
+  #w9-l2 .w92-meet li span { grid-column: 2; color: var(--muted); }
+  #w9-l2 .w92-onbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+  #w9-l2 .w92-onb { position: relative; background: var(--surface); border: 1px solid var(--line); padding: 14px 16px 14px 18px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  #w9-l2 .w92-onb:first-child { border-radius: 14px 0 0 14px; } #w9-l2 .w92-onb:last-child { border-radius: 0 14px 14px 0; }
+  #w9-l2 .w92-onb + .w92-onb { border-left: 0; }
+  #w9-l2 .w92-onb b { font-family: var(--font-mono); font-size: 15px; color: var(--forest); }
+  #w9-l2 .w92-onb p { margin: 0; font-size: 13.5px; line-height: 19px; color: var(--ink); }
+  #w9-l2 .w92-onb small { font-size: 12px; line-height: 17px; color: var(--muted); }
+  #w9-l2 .w92-engs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  #w9-l2 .w92-eng { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--forest); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  #w9-l2 .w92-eng p { margin: 0; }
+  #w9-l2 .w92-eng-t { font-size: 13.5px; line-height: 19px; color: var(--ink); font-weight: 600; }
+  #w9-l2 .w92-mets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  #w9-l2 .w92-met { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; outline: none; }
+  #w9-l2 .w92-met span { font-family: var(--font-mono); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  #w9-l2 .w92-met b { font-size: 13.5px; line-height: 18px; color: var(--ink); }
+  #w9-l2 .w92-met small { font-family: var(--font-mono); font-size: 11.5px; line-height: 16px; color: var(--forest); }
+  #w9-l2 .w92-cps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  #w9-l2 .w92-cp { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  #w9-l2 .w92-cp b { font-family: var(--font-mono); font-size: 15px; color: var(--forest); }
+  #w9-l2 .w92-cp p { margin: 0; font-size: 12.5px; line-height: 17px; color: var(--ink); }
+  #w9-l2 .w92-cp small { margin-top: auto; font-size: 11.5px; line-height: 16px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 6px; }
+  #w9-l2 .w92-srcs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  #w9-l2 .w92-src { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 6px; text-decoration: none; transition: border-color .2s ease; }
+  #w9-l2 .w92-src:hover, #w9-l2 .w92-src:focus-visible { border-color: var(--forest); }
+  #w9-l2 .w92-src b { font-family: var(--font-mono); font-size: 13px; line-height: 19px; color: var(--forest); }
+  #w9-l2 .w92-src p { margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink); }
+  #w9-l2 .w92-src small { display: block; margin-top: 3px; font-size: 11.5px; line-height: 16px; font-weight: 400; color: var(--muted); }
+  #w9-l2 .w92-swipe { display: none; }
+  @media (max-width: 760px) { #w9-l2 .w92-swipe { display: inline; color: var(--forest); } }
+  @media (max-width: 1100px) { #w9-l2 .w92-roles, #w9-l2 .w92-srcs, #w9-l2 .w92-mets { grid-template-columns: repeat(2, minmax(0, 1fr)); } #w9-l2 .w92-engs { grid-template-columns: repeat(3, minmax(0, 1fr)); } #w9-l2 .w92-cps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 900px) {
+    #w9-l2 .w92-teams { grid-template-columns: 1fr; }
+    #w9-l2 .w92-link { flex-direction: row; } #w9-l2 .w92-link i { width: 2px; height: 22px; } #w9-l2 .w92-link i::after { right: -4px; top: auto; bottom: -1px; border: 5px solid transparent; border-top: 7px solid var(--forest); border-bottom: 0; }
+    #w9-l2 .w92-risks, #w9-l2 .w92-formula, #w9-l2 .w92-meet { grid-template-columns: 1fr; }
+    #w9-l2 .w92-engs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #w9-l2 .w92-onbs { grid-template-columns: 1fr; } #w9-l2 .w92-onb, #w9-l2 .w92-onb:first-child, #w9-l2 .w92-onb:last-child { border-radius: 14px; } #w9-l2 .w92-onb + .w92-onb { border-left: 1px solid var(--line); margin-top: 8px; }
+  }
+  @media (max-width: 600px) { #w9-l2 .w92-roles, #w9-l2 .w92-srcs, #w9-l2 .w92-engs, #w9-l2 .w92-mets, #w9-l2 .w92-cps { grid-template-columns: 1fr; } #w9-l2 .w92-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+      <div class="scene" data-topic="team" aria-hidden="true"></div>
+      <div class="w9-tip" role="tooltip" hidden> </div>
+
+      <div class="container">
+        <div class="work-section-header">
+          <span class="work-section-tag" data-reveal>Неделя 9 · Team Management as a CPO: часть 1 · 🟡 Уровень 2 (Средний)</span>
+          <button type="button" class="btn-copy-task" data-task-id="w9-l2" aria-label="Скопировать ссылку на задачу w9-l2">
+            <svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <svg class="check-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span class="btn-copy-text">Ссылка на задачу · #w9-l2</span>
+            <span class="copy-tooltip" role="status" aria-live="polite">Ссылка скопирована</span>
+          </button>
+        </div>
+        <h2 class="work-title text-measure" id="title-w9-l2" data-reveal>Неделя 9 · 9.2 · Команда из 9.1 растёт с 7 до 13 человек: схема, ответственность, риски и практики</h2>
+        <p class="work-brief-lead" data-reveal>Продолжение <a href="#w9-l1">решения 9.1</a>: та же команда из семи человек, у которой Velocity упала с 36 до 28 SP, а ретро молчит. CPO одобрил рост до 13 человек за полгода. Нанимать сразу я не стал: сначала меры 9.1 и два спринта подряд с Predictability выше 80%, затем три волны по двое. К шестому месяцу — две команды по результату, «Старт» и «Возврат», у каждой свои PM, QA, дизайнер и техлид. Три ситуации 9.1 — конфликт QA с разработчиками, молчание на ретро и обучение новичков — стали первыми рисками роста, у каждого есть порог и владелец.</p>
+        <div class="result-tiles-row has-chip">
+          <div class="result-tile" data-reveal>
+            <div class="result-num-row"><span class="result-big-num">7 → 13</span><span class="forecast-chip">за 6 месяцев</span></div>
+            <div class="tile-visual-bar" aria-hidden="true"><div class="tile-visual-fill " style="width: 100%;"></div></div>
+            <div class="result-tile-label">Первые три месяца — меры 9.1 без найма. Затем три волны по двое: новичков в волне не больше, чем пришедших раньше</div>
+          </div>
+          <div class="result-tile" data-reveal>
+            <div class="result-num-row"><span class="result-big-num">2 команды</span><span class="forecast-chip">R/N = A/N × R/A</span></div>
+            <div class="tile-visual-bar" aria-hidden="true"><div class="tile-visual-fill fill-mint" style="width: 100%;"></div></div>
+            <div class="result-tile-label">«Старт» доводит пару до первой совместной правки, «Возврат» — до повторной работы. Общая цель — их произведение</div>
+          </div>
+          <div class="result-tile" data-reveal>
+            <div class="result-num-row"><span class="result-big-num">9 рисков</span><span class="forecast-chip">3 — из 9.1</span></div>
+            <div class="tile-visual-bar" aria-hidden="true"><div class="tile-visual-fill fill-warm" style="width: 33%;"></div></div>
+            <div class="result-tile-label">У каждого ранний сигнал, числовой порог, действие и владелец. Первые три — ситуации задания 9.1 в масштабе 13 человек</div>
+          </div>
+          <div class="result-tile" data-reveal>
+            <div class="result-num-row"><span class="result-big-num">8,96%</span><span class="forecast-chip">время на встречи</span></div>
+            <div class="tile-visual-bar" aria-hidden="true"><div class="tile-visual-fill " style="width: 89.6%;"></div></div>
+            <div class="result-tile-label">430 из 480 минут лимита за спринт инженера. Новый созвон заменяет встречу той же длины</div>
+          </div>
+        </div>
+
+        <div class="w5-seq">
+          <div class="w9-scope" data-reveal aria-label="Объём работы"><div class="w9-scope-i"><b>10</b><span>страниц PDF</span></div><div class="w9-scope-i"><b>13</b><span>человек на схеме</span></div><div class="w9-scope-i"><b>12</b><span>решений в матрице RACI</span></div><div class="w9-scope-i"><b>9</b><span>рисков с порогом</span></div><div class="w9-scope-i"><b>8</b><span>встреч в ритме спринта</span></div><div class="w9-scope-i"><b>5</b><span>практик вовлечённости</span></div><div class="w9-scope-i"><b>11</b><span>сигналов SPACE и DORA</span></div><div class="w9-scope-i"><b>8</b><span>научных и практических источников</span></div></div>
+
+          <div class="w9-full" data-reveal>
+            <div>
+              <h4>Полное решение — PDF на 10 страниц</h4>
+              <ol><li><span>с. 1</span>Карточка решения, проверка по заданию, схема двух команд</li><li><span>с. 2</span>Границы команд, метрики A/N и R/A, выбор из четырёх вариантов</li><li><span>с. 3</span>Что из 9.1 определило схему, меры M1–M6 до найма</li><li><span>с. 4</span>Рост по месяцам 7 → 13, условия следующей волны</li><li><span>с. 5</span>Роли, матрица решений на 12 строк, снятие спора</li><li><span>с. 6</span>Девять рисков роста с сигналом, порогом и владельцем</li><li><span>с. 7</span>Ритм встреч и бюджет времени, письменные решения, адаптация 30-60-90</li><li><span>с. 8</span>Практики вовлечённости, 11 сигналов SPACE и DORA</li><li><span>с. 9</span>Пульс, шкала Эдмондсон, анонимность, контрольные точки</li><li><span>с. 10</span>Ограничения и восемь источников</li></ol>
+            </div>
+            <div>
+              <h4>Папка на GitHub: всё воспроизводится</h4>
+              <ul><li><code>README.md</code>решение целиком</li><li><code>team.csv · decisions.csv · risks.csv</code>люди, матрица решений, риски</li><li><code>practices.csv · metrics.csv</code>ритм встреч и 11 сигналов</li><li><code>figures.py</code>схема и график роста из CSV</li><li><code>build_documents.py</code>README → DOCX → PDF</li><li><code>check.py</code>сверка чисел, матрицы, 9.1 и PDF</li><li><code>research.md</code>8 источников и границы выводов</li><li><code>verification.txt</code>протокол последнего прогона</li></ul>
+              <div class="w5-links">
+                <a href="https://github.com/memodlike/Mid-to-Senior-Product-Manager-AI-Powered/raw/main/Week9_medium_TeamStructure/Karimov_Muhamedzhan_Week9_TeamStructure.pdf" target="_blank" rel="noopener noreferrer" class="w5-btn" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Скачать PDF</a>
+                <a href="https://github.com/memodlike/Mid-to-Senior-Product-Manager-AI-Powered/tree/main/Week9_medium_TeamStructure" target="_blank" rel="noopener noreferrer" class="w5-btn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>Папка на GitHub</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="brief-meta-strip" data-reveal>
+            <div><div class="meta-strip-label">Неделя</div><div class="meta-strip-val">Неделя 9 (7 – 13 дек 2026)</div></div>
+            <div><div class="meta-strip-label">Уровень</div><div class="meta-strip-val">Уровень 2 (Средний), Case 2 · продолжение 9.1</div></div>
+            <div><div class="meta-strip-label">Продукт</div><div class="meta-strip-val">Условный редактор для совместной работы (допущение)</div></div>
+            <div><div class="meta-strip-label">Инструменты</div><div class="meta-strip-skills">Team Topologies, закон Конвея, RACI, SPACE, DORA, шкала Edmondson, адаптация 30-60-90, Python</div></div>
+          </div>
+          <div class="w5-block" data-reveal>
+            <ol class="w5-route" aria-label="Маршрут по решению"><li>Схема</li><li>Рост</li><li>Кто за что отвечает</li><li>Риски</li><li>Ритм и адаптация</li><li>Вовлечённость</li><li>Метрики</li><li class="is-extra">Связь с 9.1</li><li class="is-extra">Проверяемость</li></ol>
+            <p class="w5-route-note"><i style="background: var(--forest)"></i>основное задание &nbsp; <i style="background: var(--accent-warm)"></i>сверх задания</p>
+          </div>
+
+          <div class="w5-block">
+            <div class="w5-head" data-reveal><span class="w5-step">Шаг 1</span><span class="w5-kind">Основное задание</span><span class="w9-pg">PDF · с. 1–2</span><h3 class="w5-h">Структурная схема: две команды по результату</h3></div>
+            <p class="w5-p" data-reveal>Через шесть месяцев — 13 человек без CPO. Границы команд проходят по результату пользователя, а не по функциям или компонентам: так каждая команда сама доводит идею до проверки пользы, а две команды договариваются через одно событие. У каждой свои PM, дизайнер, QA и техлид из числа разработчиков.</p>
+            
+<div class="w92-org" data-reveal>
+  <div class="w92-cpo"><b>CPO · общая цель продукта</b><span>Доля новых пространств, где та же пара вернулась к документу · <code>R/N</code></span></div>
+  <div class="w92-teams">
+    <div class="w92-team">
+      <p class="w92-team-h">«Старт» <b>6</b></p>
+      <p class="w92-team-m">Приглашение и первая общая правка · <code>A/N</code></p>
+      <ul class="w92-chips"><li class="w92-chip is-old" tabindex="0" data-tip="П1 — менеджер продукта, старожил из 9.1"><b>П1</b><span>Менеджер продукта</span></li><li class="w92-chip is-old" tabindex="0" data-tip="Р1 — техлид, старожил из 9.1"><b>Р1 · ТЛ</b><span>Техлид</span></li><li class="w92-chip is-old" tabindex="0" data-tip="Р2 — разработчик, старожил из 9.1"><b>Р2</b><span>Разработчик</span></li><li class="w92-chip is-old" tabindex="0" data-tip="К1 — qa, старожил из 9.1"><b>К1</b><span>QA</span></li><li class="w92-chip is-m5" tabindex="0" data-tip="Д2 — дизайнер, волна 2 · месяц 5, наставник Д1"><b>Д2</b><span>Дизайнер</span></li><li class="w92-chip is-m5" tabindex="0" data-tip="Р5 — разработчик, волна 2 · месяц 5, наставник Р2"><b>Р5</b><span>Разработчик</span></li></ul>
+      <p class="w92-team-f">Старожилов 4 · новичков 2 · guardrail: ошибочный доступ хотя бы к 1 документу останавливает изменение</p>
+    </div>
+    <div class="w92-link" aria-hidden="true"><span>контракт события первой правки</span><i></i></div>
+    <div class="w92-team">
+      <p class="w92-team-h">«Возврат» <b>7</b></p>
+      <p class="w92-team-m">История и повторная совместная работа · <code>R/A</code></p>
+      <ul class="w92-chips"><li class="w92-chip is-old" tabindex="0" data-tip="Р3 — техлид, старожил из 9.1"><b>Р3 · ТЛ</b><span>Техлид</span></li><li class="w92-chip is-old" tabindex="0" data-tip="Р4 — разработчик, старожил из 9.1"><b>Р4</b><span>Разработчик</span></li><li class="w92-chip is-old" tabindex="0" data-tip="Д1 — дизайнер, старожил из 9.1"><b>Д1</b><span>Дизайнер</span></li><li class="w92-chip is-m4" tabindex="0" data-tip="П2 — менеджер продукта, волна 1 · месяц 4, наставник П1"><b>П2</b><span>Менеджер продукта</span></li><li class="w92-chip is-m4" tabindex="0" data-tip="К2 — qa, волна 1 · месяц 4, наставник К1"><b>К2</b><span>QA</span></li><li class="w92-chip is-m6" tabindex="0" data-tip="Р6 — разработчик, волна 3 · месяц 6, наставник Р3"><b>Р6</b><span>Разработчик</span></li><li class="w92-chip is-m6" tabindex="0" data-tip="Р7 — разработчик, волна 3 · месяц 6, наставник Р4"><b>Р7</b><span>Разработчик</span></li></ul>
+      <p class="w92-team-f">Старожилов 3 · новичков 4 · guardrail: свыше 2% отказов от напоминаний за 28 дней — пауза</p>
+    </div>
+  </div>
+  <p class="w9-legend w92-legend"><span><i class="is-old"></i>старожил из 9.1</span><span><i class="is-m4"></i>месяц 4</span><span><i class="is-m5"></i>месяц 5</span><span><i class="is-m6"></i>месяц 6</span><span>ТЛ — техлид · наведите на человека</span></p>
+</div>
+            
+<div class="w92-formula" data-reveal>
+  <div><span>N</span>новые пространства за месяц</div>
+  <div><span>A</span>два участника впервые правили один документ, дни 1–7</div>
+  <div><span>R</span>та же пара вернулась к правкам, дни 8–28</div>
+  <p><code>R/N = A/N × R/A = 60% × 40% = 24%</code> Метрики команд перемножаются, а не усредняются: рост A/N при падении R/A снижает общую цель.</p>
+</div>
+            <details class="w5-details" data-reveal><summary>Почему две команды по результату: четыре варианта</summary><div class="w5-table-wrap"><table class="w5-table w5-cmp w92-opt"><thead><tr><th scope="col">Вариант</th><th scope="col">Польза</th><th scope="col">Цена и решение</th></tr></thead><tbody><tr><td data-label="Вариант"><b>Одна команда</b></td><td data-label="Польза">Один список задач до найма.</td><td data-label="Цена и решение">Риск очереди к одному PM. Сохраняю до проверки границ, H2.</td></tr><tr><td data-label="Вариант"><b>По функциям</b></td><td data-label="Польза">Легко делить редких специалистов.</td><td data-label="Цена и решение">Каждая правка переходит из разработки в общую очередь QA. Повышает риск конфликта из ситуации 1.</td></tr><tr><td data-label="Вариант"><b>По компонентам</b></td><td data-label="Польза">Ясен владелец каждого модуля.</td><td data-label="Цена и решение">Для проверки пользы приглашения нужны изменения в интерфейсе и ядре. Появляется зависимость, H2 и И3.</td></tr><tr class="is-pick"><td data-label="Вариант"><b>По результату</b></td><td data-label="Польза">У каждой группы есть PM, дизайн, разработка и QA.</td><td data-label="Цена и решение">Выбираю при независимых изменениях. Придётся согласовать общее событие и следить за R/N, И2.</td></tr></tbody></table></div></details>
+          </div>
+
+          <div class="w5-block">
+            <div class="w5-head" data-reveal><span class="w5-step">Шаг 2</span><span class="w5-kind">Основное задание</span><span class="w9-pg">PDF · с. 3–4</span><h3 class="w5-h">Рост 7 → 13: найм только после стабилизации</h3></div>
+            <p class="w5-p" data-reveal>Новички сначала замедляют команду: старожилы тратят время на обучение (Брукс). Поэтому месяцы 1–3 — шесть спринтов мер 9.1 без найма, а волна открывается только при выполнении условий. Число возможных пар растёт с 21 до 78, поэтому команда делится на две.</p>
+            
+<div class="w9-charts" data-reveal>
+  <div class="w9-panel"><p class="w9-panel-h">Человек в команде <span>волны по двое · м4, м5, м6</span></p><svg class="w9-chart" viewBox="0 0 340 206" role="img" aria-label="Численность по месяцам"><line class="w9-grid" x1="34" x2="328" y1="178.0" y2="178.0"/><text class="w9-ax" x="28" y="181.5" text-anchor="end">0</text><line class="w9-grid" x1="34" x2="328" y1="126.0" y2="126.0"/><text class="w9-ax" x="28" y="129.5" text-anchor="end">5</text><line class="w9-grid" x1="34" x2="328" y1="74.0" y2="74.0"/><text class="w9-ax" x="28" y="77.5" text-anchor="end">10</text><line class="w9-grid" x1="34" x2="328" y1="22.0" y2="22.0"/><text class="w9-ax" x="28" y="25.5" text-anchor="end">15</text><rect class="w92-bar is-wait" x="42.0" y="105.2" width="33.0" height="72.8" rx="4" tabindex="0" data-tip="Месяц 1 · 7 чел. · Сохраняю состав"/><text class="w9-val" x="58.5" y="99.2" text-anchor="middle">7</text><text class="w9-ax" x="58.5" y="198" text-anchor="middle">м1</text><rect class="w92-bar is-wait" x="91.0" y="105.2" width="33.0" height="72.8" rx="4" tabindex="0" data-tip="Месяц 2 · 7 чел. · Проверяю одну причину"/><text class="w9-val" x="107.5" y="99.2" text-anchor="middle">7</text><text class="w9-ax" x="107.5" y="198" text-anchor="middle">м2</text><rect class="w92-bar is-wait" x="140.0" y="105.2" width="33.0" height="72.8" rx="4" tabindex="0" data-tip="Месяц 3 · 7 чел. · Повторяю с другим дежурным"/><text class="w9-val" x="156.5" y="99.2" text-anchor="middle">7</text><text class="w9-ax" x="156.5" y="198" text-anchor="middle">м3</text><rect class="w92-bar is-grow" x="189.0" y="84.4" width="33.0" height="93.6" rx="4" tabindex="0" data-tip="Месяц 4 · 9 чел. · Входят П2 и К2"/><text class="w9-val" x="205.5" y="78.4" text-anchor="middle">9</text><text class="w9-ax" x="205.5" y="198" text-anchor="middle">м4</text><rect class="w92-bar is-grow" x="238.0" y="63.6" width="33.0" height="114.4" rx="4" tabindex="0" data-tip="Месяц 5 · 11 чел. · Входят Д2 и Р5"/><text class="w9-val" x="254.5" y="57.6" text-anchor="middle">11</text><text class="w9-ax" x="254.5" y="198" text-anchor="middle">м5</text><rect class="w92-bar is-grow" x="287.0" y="42.8" width="33.0" height="135.2" rx="4" tabindex="0" data-tip="Месяц 6 · 13 чел. · Входят Р6 и Р7"/><text class="w9-val" x="303.5" y="36.8" text-anchor="middle">13</text><text class="w9-ax" x="303.5" y="198" text-anchor="middle">м6</text></svg></div>
+  <div class="w9-panel"><p class="w9-panel-h">Возможных пар n(n−1)/2 <span>21 → 78</span></p><svg class="w9-chart" viewBox="0 0 340 206" role="img" aria-label="Пары общения по месяцам"><line class="w9-grid" x1="34" x2="328" y1="178.0" y2="178.0"/><text class="w9-ax" x="28" y="181.5" text-anchor="end">0</text><line class="w9-grid" x1="34" x2="328" y1="139.0" y2="139.0"/><text class="w9-ax" x="28" y="142.5" text-anchor="end">20</text><line class="w9-grid" x1="34" x2="328" y1="100.0" y2="100.0"/><text class="w9-ax" x="28" y="103.5" text-anchor="end">40</text><line class="w9-grid" x1="34" x2="328" y1="61.0" y2="61.0"/><text class="w9-ax" x="28" y="64.5" text-anchor="end">60</text><line class="w9-grid" x1="34" x2="328" y1="22.0" y2="22.0"/><text class="w9-ax" x="28" y="25.5" text-anchor="end">80</text><rect class="w92-bar is-wait" x="42.0" y="137.1" width="33.0" height="41.0" rx="4" tabindex="0" data-tip="Месяц 1 · 21 пар · Сохраняю состав"/><text class="w9-val" x="58.5" y="131.1" text-anchor="middle">21</text><text class="w9-ax" x="58.5" y="198" text-anchor="middle">м1</text><rect class="w92-bar is-wait" x="91.0" y="137.1" width="33.0" height="41.0" rx="4" tabindex="0" data-tip="Месяц 2 · 21 пар · Проверяю одну причину"/><text class="w9-val" x="107.5" y="131.1" text-anchor="middle">21</text><text class="w9-ax" x="107.5" y="198" text-anchor="middle">м2</text><rect class="w92-bar is-wait" x="140.0" y="137.1" width="33.0" height="41.0" rx="4" tabindex="0" data-tip="Месяц 3 · 21 пар · Повторяю с другим дежурным"/><text class="w9-val" x="156.5" y="131.1" text-anchor="middle">21</text><text class="w9-ax" x="156.5" y="198" text-anchor="middle">м3</text><rect class="w92-bar is-grow" x="189.0" y="107.8" width="33.0" height="70.2" rx="4" tabindex="0" data-tip="Месяц 4 · 36 пар · Входят П2 и К2"/><text class="w9-val" x="205.5" y="101.8" text-anchor="middle">36</text><text class="w9-ax" x="205.5" y="198" text-anchor="middle">м4</text><rect class="w92-bar is-grow" x="238.0" y="70.8" width="33.0" height="107.2" rx="4" tabindex="0" data-tip="Месяц 5 · 55 пар · Входят Д2 и Р5"/><text class="w9-val" x="254.5" y="64.8" text-anchor="middle">55</text><text class="w9-ax" x="254.5" y="198" text-anchor="middle">м5</text><rect class="w92-bar is-grow" x="287.0" y="25.9" width="33.0" height="152.1" rx="4" tabindex="0" data-tip="Месяц 6 · 78 пар · Входят Р6 и Р7"/><text class="w9-val" x="303.5" y="19.9" text-anchor="middle">78</text><text class="w9-ax" x="303.5" y="198" text-anchor="middle">м6</text></svg></div>
+</div>
+<p class="w9-legend"><span><i class="w92-i-wait"></i>месяцы 1–3: меры 9.1, состав не меняется</span><span><i class="w92-i-grow"></i>месяцы 4–6: найм после проверки</span></p>
+            
+<div class="w9-rules" data-reveal>
+  <div class="w9-rule"><p><span>если</span>У каждой команды два спринта подряд Predictability &gt;80%, приёмка пройдена, на ретро ≥2 идей, ≥80% действий ретро в срок</p><p><span>то</span>Открываю следующую волну из двух человек</p></div>
+  <div class="w9-rule"><p><span>если</span>Наставник тратит больше 4 ч за спринт или журнал неполный</p><p><span>то</span>Пауза на спринт: новичков не добавляю</p></div>
+  <div class="w9-rule"><p><span>если</span>В каждой группе все роли и ≥2 опытных, критическая задача ждёт другую группу дольше дня не чаще раза за спринт</p><p><span>то</span>Разделяю на «Старт» и «Возврат»</p></div>
+  <div class="w9-rule"><p><span>если</span>≥2 таких ожиданий два спринта подряд даже после M5</p><p><span>то</span>CPO возвращает один план; разделение — только после новой проверки</p></div>
+</div>
+            <details class="w5-details" data-reveal><summary>Помесячный план и кто входит в каждую волну</summary><div class="w5-table-wrap"><table class="w5-table w5-cmp"><thead><tr><th scope="col">Месяц</th><th scope="col">Люди</th><th scope="col">Пары</th><th scope="col">Группы</th><th scope="col">Изменение</th><th scope="col">Условие</th></tr></thead><tbody><tr><td data-label="Месяц">1</td><td data-label="Люди">7</td><td data-label="Пары">21</td><td data-label="Группы">7</td><td data-label="Изменение">Сохраняю состав</td><td data-label="Условие">Стабилизация и Диагностика, M1–M3</td></tr><tr><td data-label="Месяц">2</td><td data-label="Люди">7</td><td data-label="Пары">21</td><td data-label="Группы">7</td><td data-label="Изменение">Проверяю одну причину</td><td data-label="Условие">Эксперименты, M4 или M5 по данным</td></tr><tr><td data-label="Месяц">3</td><td data-label="Люди">7</td><td data-label="Пары">21</td><td data-label="Группы">7</td><td data-label="Изменение">Повторяю с другим дежурным</td><td data-label="Условие">Закрепление, M6 и старт воронки найма</td></tr><tr><td data-label="Месяц">4</td><td data-label="Люди">9</td><td data-label="Пары">36</td><td data-label="Группы">9</td><td data-label="Изменение">Входят П2 и К2</td><td data-label="Условие">Одна команда проверяет две очереди задач</td></tr><tr><td data-label="Месяц">5</td><td data-label="Люди">11</td><td data-label="Пары">55</td><td data-label="Группы">6 + 5</td><td data-label="Изменение">Входят Д2 и Р5</td><td data-label="Условие">Пробное разделение, Р3 берёт роль техлида</td></tr><tr><td data-label="Месяц">6</td><td data-label="Люди">13</td><td data-label="Пары">78</td><td data-label="Группы">6 + 7</td><td data-label="Изменение">Входят Р6 и Р7</td><td data-label="Условие">Закрепляю границы только после проверки</td></tr></tbody></table></div><p class="w5-muted" style="margin-top:8px">П — PM, К — QA, Д — дизайнер, Р — разработчик. После разделения внутри команд 15 + 21 = 36 пар, ещё 42 — между командами. Это верхняя граница, а не частота контактов.</p></details>
+          </div>
+
+          <div class="w5-block">
+            <div class="w5-head" data-reveal><span class="w5-step">Шаг 3</span><span class="w5-kind">Основное задание</span><span class="w9-pg">PDF · с. 5</span><h3 class="w5-h">Кто за что отвечает: роли и матрица решений</h3></div>
+            <p class="w5-p" data-reveal>PM отвечает за «что и зачем», техлид — за «как», QA держит допуск к релизу, CPO — общую цель и волны найма. Второй PM приходит в месяце 4, ещё до разделения: с одним PM на 13 человек обе команды ждали бы его решений (риск Р7).</p>
+            <div class="w92-roles" data-reveal><div class="w92-role"><p class="w92-role-h">CPO</p><p class="w9-m-k"><span>итог</span>Общая доля R/N, состав</p><p class="w9-m-k"><span>решает</span>Запуск волны, границы</p><p class="w9-m-k is-stop"><span>не</span>Приёмка задачи</p></div><div class="w92-role"><p class="w92-role-h">PM</p><p class="w9-m-k"><span>итог</span>Доля своей команды</p><p class="w9-m-k"><span>решает</span>Приоритет, обмен задач</p><p class="w9-m-k is-stop"><span>не</span>Снять запрет QA</p></div><div class="w92-role"><p class="w92-role-h">Техлид</p><p class="w9-m-k"><span>итог</span>Надёжность изменений</p><p class="w9-m-k"><span>решает</span>Технический способ, откат</p><p class="w9-m-k is-stop"><span>не</span>Менять цель продукта</p></div><div class="w92-role"><p class="w92-role-h">Разработчик</p><p class="w9-m-k"><span>итог</span>Работающая правка</p><p class="w9-m-k"><span>решает</span>Реализация в рамках контракта</p><p class="w9-m-k is-stop"><span>не</span>Снять проверку качества</p></div><div class="w92-role"><p class="w92-role-h">QA</p><p class="w9-m-k"><span>итог</span>Критерии и доказательства</p><p class="w9-m-k"><span>решает</span>Закрыть допуск при дефекте</p><p class="w9-m-k is-stop"><span>не</span>Сдвинуть приоритет</p></div><div class="w92-role"><p class="w92-role-h">Дизайнер</p><p class="w9-m-k"><span>итог</span>Понятность сценария</p><p class="w9-m-k"><span>решает</span>Макет и способ проверки</p><p class="w9-m-k is-stop"><span>не</span>Расширить объём</p></div><div class="w92-role"><p class="w92-role-h">Ведущий</p><p class="w9-m-k"><span>итог</span>Решения ретро в срок</p><p class="w9-m-k"><span>решает</span>Формат и ход встречи</p><p class="w9-m-k is-stop"><span>не</span>Раскрыть автора идеи</p></div><div class="w92-role"><p class="w92-role-h">Наставник</p><p class="w9-m-k"><span>итог</span>Самостоятельность новичка</p><p class="w9-m-k"><span>решает</span>Учебная задача в плане</p><p class="w9-m-k is-stop"><span>не</span>Оценка сотрудника</p></div></div>
+            <div class="w92-raci-wrap" data-reveal tabindex="0" aria-label="Матрица решений RACI, прокручивается по горизонтали"><table class="w92-raci"><thead><tr><th scope="col">Решение</th><th scope="col">CPO</th><th scope="col">PM</th><th scope="col">Техлид</th><th scope="col">Разраб.</th><th scope="col">QA</th><th scope="col">Дизайн</th><th scope="col">Ведущий</th><th scope="col">Наставник</th></tr></thead><tbody><tr><th scope="row">Запустить волну</th><td class="is-a" data-tip="Запустить волну · CPO: A" tabindex="-1">A</td><td class="is-r" data-tip="Запустить волну · PM: R" tabindex="-1">R</td><td class="is-c" data-tip="Запустить волну · Техлид: C" tabindex="-1">C</td><td class="is-i" data-tip="Запустить волну · Разраб.: I" tabindex="-1">I</td><td class="is-c" data-tip="Запустить волну · QA: C" tabindex="-1">C</td><td class="is-c" data-tip="Запустить волну · Дизайн: C" tabindex="-1">C</td><td class="is-i" data-tip="Запустить волну · Ведущий: I" tabindex="-1">I</td><td class="is-c" data-tip="Запустить волну · Наставник: C" tabindex="-1">C</td></tr><tr><th scope="row">Разделить или объединить</th><td class="is-a" data-tip="Разделить или объединить · CPO: A" tabindex="-1">A</td><td class="is-r" data-tip="Разделить или объединить · PM: R" tabindex="-1">R</td><td class="is-c" data-tip="Разделить или объединить · Техлид: C" tabindex="-1">C</td><td class="is-c" data-tip="Разделить или объединить · Разраб.: C" tabindex="-1">C</td><td class="is-c" data-tip="Разделить или объединить · QA: C" tabindex="-1">C</td><td class="is-c" data-tip="Разделить или объединить · Дизайн: C" tabindex="-1">C</td><td class="is-i" data-tip="Разделить или объединить · Ведущий: I" tabindex="-1">I</td><td class="is-i" data-tip="Разделить или объединить · Наставник: I" tabindex="-1">I</td></tr><tr><th scope="row">Выбрать приоритет</th><td class="is-i" data-tip="Выбрать приоритет · CPO: I" tabindex="-1">I</td><td class="is-a" data-tip="Выбрать приоритет · PM: A/R" tabindex="-1">A/R</td><td class="is-c" data-tip="Выбрать приоритет · Техлид: C" tabindex="-1">C</td><td class="is-i" data-tip="Выбрать приоритет · Разраб.: I" tabindex="-1">I</td><td class="is-c" data-tip="Выбрать приоритет · QA: C" tabindex="-1">C</td><td class="is-c" data-tip="Выбрать приоритет · Дизайн: C" tabindex="-1">C</td><td class="is-i" data-tip="Выбрать приоритет · Ведущий: I" tabindex="-1">I</td><td class="is-i" data-tip="Выбрать приоритет · Наставник: I" tabindex="-1">I</td></tr><tr><th scope="row">Заменить задачу плана</th><td class="is-i" data-tip="Заменить задачу плана · CPO: I" tabindex="-1">I</td><td class="is-a" data-tip="Заменить задачу плана · PM: A" tabindex="-1">A</td><td class="is-r" data-tip="Заменить задачу плана · Техлид: R" tabindex="-1">R</td><td class="is-c" data-tip="Заменить задачу плана · Разраб.: C" tabindex="-1">C</td><td class="is-c" data-tip="Заменить задачу плана · QA: C" tabindex="-1">C</td><td class="is-i" data-tip="Заменить задачу плана · Дизайн: I" tabindex="-1">I</td><td class="is-i" data-tip="Заменить задачу плана · Ведущий: I" tabindex="-1">I</td><td class="is-i" data-tip="Заменить задачу плана · Наставник: I" tabindex="-1">I</td></tr><tr><th scope="row">Проверить макет</th><td class="is-i" data-tip="Проверить макет · CPO: I" tabindex="-1">I</td><td class="is-c" data-tip="Проверить макет · PM: C" tabindex="-1">C</td><td class="is-i" data-tip="Проверить макет · Техлид: I" tabindex="-1">I</td><td class="is-c" data-tip="Проверить макет · Разраб.: C" tabindex="-1">C</td><td class="is-c" data-tip="Проверить макет · QA: C" tabindex="-1">C</td><td class="is-a" data-tip="Проверить макет · Дизайн: A/R" tabindex="-1">A/R</td><td class="is-i" data-tip="Проверить макет · Ведущий: I" tabindex="-1">I</td><td class="is-i" data-tip="Проверить макет · Наставник: I" tabindex="-1">I</td></tr><tr><th scope="row">Утвердить контракт данных</th><td class="is-i" data-tip="Утвердить контракт данных · CPO: I" tabindex="-1">I</td><td class="is-c" data-tip="Утвердить контракт данных · PM: C" tabindex="-1">C</td><td class="is-a" data-tip="Утвердить контракт данных · Техлид: A" tabindex="-1">A</td><td class="is-r" data-tip="Утвердить контракт данных · Разраб.: R" tabindex="-1">R</td><td class="is-c" data-tip="Утвердить контракт данных · QA: C" tabindex="-1">C</td><td class="is-i" data-tip="Утвердить контракт данных · Дизайн: I" tabindex="-1">I</td><td class="is-i" data-tip="Утвердить контракт данных · Ведущий: I" tabindex="-1">I</td><td class="is-i" data-tip="Утвердить контракт данных · Наставник: I" tabindex="-1">I</td></tr><tr><th scope="row">Выбрать реализацию</th><td class="is-i" data-tip="Выбрать реализацию · CPO: I" tabindex="-1">I</td><td class="is-i" data-tip="Выбрать реализацию · PM: I" tabindex="-1">I</td><td class="is-c" data-tip="Выбрать реализацию · Техлид: C" tabindex="-1">C</td><td class="is-a" data-tip="Выбрать реализацию · Разраб.: A/R" tabindex="-1">A/R</td><td class="is-c" data-tip="Выбрать реализацию · QA: C" tabindex="-1">C</td><td class="is-c" data-tip="Выбрать реализацию · Дизайн: C" tabindex="-1">C</td><td class="is-i" data-tip="Выбрать реализацию · Ведущий: I" tabindex="-1">I</td><td class="is-i" data-tip="Выбрать реализацию · Наставник: I" tabindex="-1">I</td></tr><tr><th scope="row">Проверить допуск</th><td class="is-i" data-tip="Проверить допуск · CPO: I" tabindex="-1">I</td><td class="is-i" data-tip="Проверить допуск · PM: I" tabindex="-1">I</td><td class="is-c" data-tip="Проверить допуск · Техлид: C" tabindex="-1">C</td><td class="is-r" data-tip="Проверить допуск · Разраб.: R" tabindex="-1">R</td><td class="is-a" data-tip="Проверить допуск · QA: A" tabindex="-1">A</td><td class="is-c" data-tip="Проверить допуск · Дизайн: C" tabindex="-1">C</td><td class="is-i" data-tip="Проверить допуск · Ведущий: I" tabindex="-1">I</td><td class="is-i" data-tip="Проверить допуск · Наставник: I" tabindex="-1">I</td></tr><tr><th scope="row">Откатить изменение</th><td class="is-i" data-tip="Откатить изменение · CPO: I" tabindex="-1">I</td><td class="is-i" data-tip="Откатить изменение · PM: I" tabindex="-1">I</td><td class="is-a" data-tip="Откатить изменение · Техлид: A" tabindex="-1">A</td><td class="is-r" data-tip="Откатить изменение · Разраб.: R" tabindex="-1">R</td><td class="is-c" data-tip="Откатить изменение · QA: C" tabindex="-1">C</td><td class="is-i" data-tip="Откатить изменение · Дизайн: I" tabindex="-1">I</td><td class="is-i" data-tip="Откатить изменение · Ведущий: I" tabindex="-1">I</td><td class="is-i" data-tip="Откатить изменение · Наставник: I" tabindex="-1">I</td></tr><tr><th scope="row">Провести ретро</th><td class="is-i" data-tip="Провести ретро · CPO: I" tabindex="-1">I</td><td class="is-c" data-tip="Провести ретро · PM: C" tabindex="-1">C</td><td class="is-c" data-tip="Провести ретро · Техлид: C" tabindex="-1">C</td><td class="is-c" data-tip="Провести ретро · Разраб.: C" tabindex="-1">C</td><td class="is-c" data-tip="Провести ретро · QA: C" tabindex="-1">C</td><td class="is-c" data-tip="Провести ретро · Дизайн: C" tabindex="-1">C</td><td class="is-a" data-tip="Провести ретро · Ведущий: A/R" tabindex="-1">A/R</td><td class="is-i" data-tip="Провести ретро · Наставник: I" tabindex="-1">I</td></tr><tr><th scope="row">Выбрать учебную задачу</th><td class="is-i" data-tip="Выбрать учебную задачу · CPO: I" tabindex="-1">I</td><td class="is-c" data-tip="Выбрать учебную задачу · PM: C" tabindex="-1">C</td><td class="is-c" data-tip="Выбрать учебную задачу · Техлид: C" tabindex="-1">C</td><td class="is-i" data-tip="Выбрать учебную задачу · Разраб.: I" tabindex="-1">I</td><td class="is-i" data-tip="Выбрать учебную задачу · QA: I" tabindex="-1">I</td><td class="is-i" data-tip="Выбрать учебную задачу · Дизайн: I" tabindex="-1">I</td><td class="is-i" data-tip="Выбрать учебную задачу · Ведущий: I" tabindex="-1">I</td><td class="is-a" data-tip="Выбрать учебную задачу · Наставник: A/R" tabindex="-1">A/R</td></tr><tr><th scope="row">Разрешить спор о целях</th><td class="is-a" data-tip="Разрешить спор о целях · CPO: A" tabindex="-1">A</td><td class="is-r" data-tip="Разрешить спор о целях · PM: R" tabindex="-1">R</td><td class="is-c" data-tip="Разрешить спор о целях · Техлид: C" tabindex="-1">C</td><td class="is-i" data-tip="Разрешить спор о целях · Разраб.: I" tabindex="-1">I</td><td class="is-c" data-tip="Разрешить спор о целях · QA: C" tabindex="-1">C</td><td class="is-c" data-tip="Разрешить спор о целях · Дизайн: C" tabindex="-1">C</td><td class="is-i" data-tip="Разрешить спор о целях · Ведущий: I" tabindex="-1">I</td><td class="is-i" data-tip="Разрешить спор о целях · Наставник: I" tabindex="-1">I</td></tr></tbody></table></div>
+<p class="w9-legend"><span class="w92-swipe">На телефоне таблица листается вбок →</span><span><i class="w92-i-a"></i>A — принимает решение, ровно один в строке</span><span><i class="w92-i-r"></i>R — исполняет</span><span><i class="w92-i-c"></i>C — консультирует · I — получает запись</span></p>
+            <p class="w5-next" data-reveal><b>Спор.</b> Через рабочий день без решения PM передаёт спор CPO с двумя вариантами и ценой задержки, CPO выбирает за следующий рабочий день. При угрозе данным QA сразу закрывает допуск, техлид запускает откат.</p>
+          </div>
+
+          <div class="w5-block">
+            <div class="w5-head" data-reveal><span class="w5-step">Шаг 4</span><span class="w5-kind">Основное задание</span><span class="w9-pg">PDF · с. 6</span><h3 class="w5-h">Риски роста: три из 9.1 и шесть от масштаба</h3></div>
+            <p class="w5-p" data-reveal>Порог запускает действие владельца. Если сигнал повторяется два спринта подряд, CPO останавливает волну и проверяет границу команд. Числа выбраны для пилота и пересматриваются по данным.</p>
+            <div class="w92-risks" data-reveal><div class="w92-risk is-legacy"><p class="w92-risk-h"><b>С1</b><span>Ситуация 1 из 9.1</span></p><p class="w92-risk-t">Агрессия в ответ на дефект от QA</p><p class="w92-risk-s"><span>сигнал</span>Личный выпад при разборе · <b>≥1 случай</b></p><p class="w92-risk-a">Прервать спор. Разобрать шаги воспроизведения вдвоём. Допуск остаётся у QA.</p><p class="w92-risk-o">Техлид · приёмка · 9.1, И5</p></div><div class="w92-risk is-legacy"><p class="w92-risk-h"><b>С2</b><span>Ситуация 2 из 9.1</span></p><p class="w92-risk-t">Молчание на ретро, нет ответа на идеи</p><p class="w92-risk-s"><span>сигнал</span>Разных предложений · <b>&lt;2 за встречу</b></p><p class="w92-risk-a">Сменить ведущего, начать с прошлых решений и тихой записи M2.</p><p class="w92-risk-o">Ведущий · каждое ретро · 9.1, H4/H6, И5</p></div><div class="w92-risk is-legacy"><p class="w92-risk-h"><b>С3</b><span>Ситуация 3 из 9.1</span></p><p class="w92-risk-t">Обучение новичков вытесняет цели опытных коллег</p><p class="w92-risk-s"><span>сигнал</span>Время одного наставника · <b>&gt;4 ч за спринт</b></p><p class="w92-risk-a">Снять задачу с наставника, отложить следующий вход, признать вклад в целях.</p><p class="w92-risk-o">PM · каждая волна · 9.1, И1, И6</p></div><div class="w92-risk"><p class="w92-risk-h"><b>Р4</b><span>Риск роста</span></p><p class="w92-risk-t">Больше адресатов и повторных согласований</p><p class="w92-risk-s"><span>сигнал</span>Повторные обсуждения одного решения без новых данных · <b>≥2 за спринт</b></p><p class="w92-risk-a">Записать решение и его владельца. Убрать дублирующий созвон.</p><p class="w92-risk-o">PM · с месяца 4 · И1</p></div><div class="w92-risk"><p class="w92-risk-h"><b>Р5</b><span>Риск роста</span></p><p class="w92-risk-t">Ожидание другой команды</p><p class="w92-risk-s"><span>сигнал</span>Критические задачи ждут ответа &gt;1 рабочего дня · <b>≥2 за спринт</b></p><p class="w92-risk-a">Применить M5. Передать зависимость владельцу контракта, пересмотреть границу.</p><p class="w92-risk-o">Техлид · с разделения · H2, И3</p></div><div class="w92-risk"><p class="w92-risk-h"><b>Р6</b><span>Риск роста</span></p><p class="w92-risk-t">Общая очередь к специалисту</p><p class="w92-risk-s"><span>сигнал</span>Задачи ждут дизайна либо QA &gt;1 дня · <b>≥2 за неделю</b></p><p class="w92-risk-a">Назначить замещение, обучить пару. Сначала завершить приёмку.</p><p class="w92-risk-o">PM · до разделения или при отсутствии коллеги · H2, И2</p></div><div class="w92-risk"><p class="w92-risk-h"><b>Р7</b><span>Риск роста</span></p><p class="w92-risk-t">Все решения сходятся к PM</p><p class="w92-risk-s"><span>сигнал</span>Открытые решения без ответа PM &gt;1 дня · <b>≥3 одновременно</b></p><p class="w92-risk-a">Передать макет дизайнеру, технический выбор техлиду по матрице.</p><p class="w92-risk-o">CPO · появление второй очереди · H2</p></div><div class="w92-risk"><p class="w92-risk-h"><b>Р8</b><span>Риск роста</span></p><p class="w92-risk-t">Слишком много параллельных задач, помощь недоступна</p><p class="w92-risk-s"><span>сигнал</span>Начатые задачи на разработчика в среднем по команде · <b>&gt;1,5 два дня подряд</b></p><p class="w92-risk-a">Закрыть вход обычных задач. Собрать пару на старейшей, аварии брать сразу.</p><p class="w92-risk-o">Техлид · каждый день · H5, И2, И4</p></div><div class="w92-risk"><p class="w92-risk-h"><b>Р9</b><span>Риск роста</span></p><p class="w92-risk-t">Локальная цель вытесняет общую</p><p class="w92-risk-s"><span>сигнал</span>A/N растёт, R/N падает к прошлой когорте · <b>≥2 п.п. падения</b></p><p class="w92-risk-a">Остановить расширение изменения. Проверить состав когорт, повторить на малой доле.</p><p class="w92-risk-o">CPO · после созревания когорт · И7</p></div></div>
+          </div>
+
+          <div class="w5-block">
+            <div class="w5-head" data-reveal><span class="w5-step">Шаг 5</span><span class="w5-kind">Основное задание</span><span class="w9-pg">PDF · с. 7</span><h3 class="w5-h">Ритм встреч, письменные решения и адаптация</h3></div>
+            
+<div class="w9-panel" data-reveal>
+  <p class="w9-panel-h">Встречи инженера за двухнедельный спринт <span>430 из 480 мин · 8,96% из 80 ч</span></p>
+  <div class="w92-budget"><i style="width:9.38%;background:#0F8A63" tabindex="0" data-tip="Планирование · начало спринта · 1 × 45 = 45 мин · владелец pm"></i><i style="width:20.83%;background:#3FA37E" tabindex="0" data-tip="Разбор препятствий · рабочий день · 10 × 10 = 100 мин · владелец техлид"></i><i style="width:6.25%;background:#7383D9" tabindex="0" data-tip="Показ результата · конец спринта · 1 × 30 = 30 мин · владелец pm"></i><i style="width:9.38%;background:#D08A35" tabindex="0" data-tip="Ретро · конец спринта · 1 × 45 = 45 мин · владелец ведущий"></i><i style="width:4.17%;background:#9AA5B1" tabindex="0" data-tip="Спор о границе · по запросу · 1 × 20 = 20 мин · владелец техлид"></i><i style="width:8.33%;background:#5A68C4" tabindex="0" data-tip="Личные встречи · за спринт · 2 × 20 = 40 мин · владелец инженер"></i><i style="width:25.00%;background:#B8782C" tabindex="0" data-tip="Окно наставника · дважды в неделю · 4 × 30 = 120 мин · владелец наставник"></i><i style="width:6.25%;background:#6CBFA0" tabindex="0" data-tip="Резерв разбора · по запросу · 1 × 30 = 30 мин · владелец qa"></i><b title="лимит 10% — 480 мин"></b></div>
+  <p class="w92-budget-ax"><span>0</span><span>240 мин</span><span>лимит 480 мин = 10%</span></p>
+  <ul class="w92-meet"><li><i style="background:#0F8A63"></i><b>Планирование</b><span>1 × 45 мин · Объём сохранён до начала работ</span></li><li><i style="background:#3FA37E"></i><b>Разбор препятствий</b><span>10 × 10 мин · У каждого препятствия есть адресат</span></li><li><i style="background:#7383D9"></i><b>Показ результата</b><span>1 × 30 мин · Принято решение по сценарию</span></li><li><i style="background:#D08A35"></i><b>Ретро</b><span>1 × 45 мин · До 2 действий со сроками</span></li><li><i style="background:#9AA5B1"></i><b>Спор о границе</b><span>1 × 20 мин · Один ответ в журнале</span></li><li><i style="background:#5A68C4"></i><b>Личные встречи</b><span>2 × 20 мин · Одна с техлидом. Есть следующий шаг</span></li><li><i style="background:#B8782C"></i><b>Окно наставника</b><span>4 × 30 мин · Новичок повторил шаг сам</span></li><li><i style="background:#6CBFA0"></i><b>Резерв разбора</b><span>1 × 30 мин · Для дефекта есть проверка</span></li></ul>
+  <p class="w5-muted" style="margin-top:8px">Новый созвон заменяет встречу той же длины. 1:1 техлида с разработчиками (до 60 минут на троих) идут в его управленческое время, а статус пишется в журнал решений: контекст, варианты, решение, один A, срок, критерий проверки.</p>
+</div>
+            
+<p class="w9-sub" data-reveal>Адаптация новичка 30-60-90</p>
+<div class="w92-onbs" data-reveal><div class="w92-onb"><b>30 дней</b><p>Пройти путь пользователя, в паре довести малую задачу до приёмки.</p><small>Новичок сам показывает результат и находит инструкцию по исправлению.</small></div><div class="w92-onb"><b>60 дней</b><p>Самостоятельно провести изменение по своей роли, запросить проверку смежника.</p><small>Есть решение смежника и запись о том, как проверить эффект.</small></div><div class="w92-onb"><b>90 дней</b><p>Провести разбор результата и обновить инструкцию для следующей волны.</p><small>Коллега повторяет шаги без подсказки. При затруднении вернуться к паре на спринт.</small></div></div>
+<p class="w5-muted" data-reveal style="margin-top:8px">Наставнику — 4 часа за спринт в плане, вклад учитывается в целях. Пары: П2 ← П1, К2 ← К1, Д2 ← Д1, Р5 ← Р2, Р6 ← Р3, Р7 ← Р4 — каждый наставник пришёл раньше новичка.</p>
+          </div>
+
+          <div class="w5-block">
+            <div class="w5-head" data-reveal><span class="w5-step">Шаг 6</span><span class="w5-kind">Основное задание</span><span class="w9-pg">PDF · с. 8</span><h3 class="w5-h">Вовлечённость: почему людям захочется остаться</h3></div>
+            <p class="w5-p" data-reveal>Опрос измеряет вовлечённость, но не создаёт её. Поэтому, кроме метрик, у команды есть пять практик: рост, право выбора, контакт с пользователями, признание и разговор о карьере. Они отвечают на риски С2 и С3: идеи на ретро появляются, когда команда сама выбирает решения, а наставники не выгорают, когда обучение стоит в плане спринта.</p>
+            <div class="w92-engs" data-reveal><div class="w92-eng"><span class="w5-when">Рост</span><p class="w92-eng-t">В месяце 5 Р3 станет техлидом «Возврата». В личных целях отмечаем наставничество как шаг к старшей роли.</p><p class="w9-m-k"><span>кто</span>CPO</p><p class="w9-m-k"><span>видно</span>В пульсе реже сообщают о нехватке помощи.</p></div><div class="w92-eng"><span class="w5-when">Право выбора</span><p class="w92-eng-t">PM задаёт цель, команда выбирает путь. «Старт» отвечает за A/N, «Возврат» — за R/A.</p><p class="w9-m-k"><span>кто</span>PM</p><p class="w9-m-k"><span>видно</span>На ретро есть идеи для своей метрики.</p></div><div class="w92-eng"><span class="w5-when">Контакт с пользователем</span><p class="w92-eng-t">Каждый инженер минимум раз в месяц участвует в интервью с пользователем или разбирает обращение в поддержку.</p><p class="w9-m-k"><span>кто</span>PM</p><p class="w9-m-k"><span>видно</span>На ретро есть идеи из интервью и обращений.</p></div><div class="w92-eng"><span class="w5-when">Признание</span><p class="w92-eng-t">В конце спринта автор сам показывает итог, PM отмечает вклад наставника.</p><p class="w9-m-k"><span>кто</span>PM</p><p class="w9-m-k"><span>видно</span>На ретро предлагают темы для обмена опытом.</p></div><div class="w92-eng"><span class="w5-when">Разговор о карьере</span><p class="w92-eng-t">Раз в квартал на 1:1 обсуждаем рост. Статус задач — отдельно.</p><p class="w9-m-k"><span>кто</span>Техлид (для разработчиков), PM (для QA и дизайнера)</p><p class="w9-m-k"><span>видно</span>У каждого записана одна цель роста на квартал, к следующему 1:1 по ней есть шаг.</p></div></div>
+          </div>
+
+          <div class="w5-block">
+            <div class="w5-head" data-reveal><span class="w5-step">Шаг 7</span><span class="w5-kind">Основное задание</span><span class="w9-pg">PDF · с. 8–9</span><h3 class="w5-h">Как измеряю продуктивность и вовлечённость</h3></div>
+            <p class="w5-p" data-reveal>Ни одна метрика не служит целью сама по себе. Три сигнала SPACE для команд, общий результат, пульс, шкала Эдмондсон и пять показателей DORA. Пороги задаются до первого спринта, наведите на сигнал, чтобы увидеть формулу.</p>
+            <div class="w92-mets" data-reveal><div class="w92-met" tabindex="0" data-tip="Каждый спринт. Готовые SP исходного плана / все его SP по первому снимку."><span>План</span><b>Predictability</b><small>≤80% хотя бы у одной команды</small></div><div class="w92-met" tabindex="0" data-tip="Дни внеплана / отработанные дни за спринт по журналу."><span>SPACE</span><b>поток</b><small>&gt;20%</small></div><div class="w92-met" tabindex="0" data-tip="Идеи за ретро и доля выполненных вовремя среди пунктов со сроком за 2 спринта."><span>SPACE</span><b>взаимодействие</b><small>&lt;2 идей либо &lt;80% в срок</small></div><div class="w92-met" tabindex="0" data-tip="R/N по месяцу создания пространства. Источник — события редактора."><span>SPACE</span><b>результат</b><small>Падение ≥2 п.п. к прошлой зрелой когорте</small></div><div class="w92-met" tabindex="0" data-tip="Пульс раз в спринт. Доля ответов 1–2 по каждому вопросу отдельно."><span>SPACE</span><b>самочувствие</b><small>≥40% хотя бы по одному</small></div><div class="w92-met" tabindex="0" data-tip="Медиана личных баллов в месяцы 1, 3, 6. Повтор через 2 спринта без изменения состава."><span>Безопасность</span><b>Эдмондсон</b><small>Спад ≥0,5 в том же составе</small></div><div class="w92-met" tabindex="0" data-tip="Число развёртываний в рабочей среде за спринт."><span>DORA</span><b>частота</b><small>0</small></div><div class="w92-met" tabindex="0" data-tip="Медиана от фиксации кода до рабочей среды за спринт."><span>DORA</span><b>время изменения</b><small>&gt;2 суток</small></div><div class="w92-met" tabindex="0" data-tip="Время от неудачного развёртывания до восстановления, по каждому сбою."><span>DORA</span><b>восстановление</b><small>&gt;4 ч</small></div><div class="w92-met" tabindex="0" data-tip="Развёртывания с немедленным вмешательством / все за 2 спринта."><span>DORA</span><b>доля сбоев</b><small>&gt;10%</small></div><div class="w92-met" tabindex="0" data-tip="Внеплановые развёртывания из-за инцидентов / все за 2 спринта."><span>DORA</span><b>доработки</b><small>&gt;15%</small></div></div>
+            <details class="w5-details" data-reveal><summary>Все 11 сигналов: как считаю и что делаю при пороге</summary><div class="w5-table-wrap"><table class="w5-table w5-cmp"><thead><tr><th scope="col">Сигнал</th><th scope="col">Как считаю</th><th scope="col">Порог и решение</th></tr></thead><tbody><tr><td data-label="Сигнал">План · Predictability</td><td data-label="Как считаю">Каждый спринт. Готовые SP исходного плана / все его SP по первому снимку.</td><td data-label="Порог и решение">≤80% хотя бы у одной команды — PM ставит рост на паузу и проверяет H7–H9.</td></tr><tr><td data-label="Сигнал">SPACE · поток</td><td data-label="Как считаю">Дни внеплана / отработанные дни за спринт по журналу.</td><td data-label="Порог и решение">&gt;20% — PM проверяет H1 и очередь M4.</td></tr><tr><td data-label="Сигнал">SPACE · взаимодействие</td><td data-label="Как считаю">Идеи за ретро и доля выполненных вовремя среди пунктов со сроком за 2 спринта.</td><td data-label="Порог и решение">&lt;2 идей либо &lt;80% в срок — ведущий меняет формат и проверяет H6.</td></tr><tr><td data-label="Сигнал">SPACE · результат</td><td data-label="Как считаю">R/N по месяцу создания пространства. Источник — события редактора.</td><td data-label="Порог и решение">Падение ≥2 п.п. к прошлой зрелой когорте — CPO проверяет Р9.</td></tr><tr><td data-label="Сигнал">SPACE · самочувствие</td><td data-label="Как считаю">Пульс раз в спринт. Доля ответов 1–2 по каждому вопросу отдельно.</td><td data-label="Порог и решение">≥40% хотя бы по одному — PM сокращает план, предлагает личный разговор.</td></tr><tr><td data-label="Сигнал">Безопасность · Эдмондсон</td><td data-label="Как считаю">Медиана личных баллов в месяцы 1, 3, 6. Повтор через 2 спринта без изменения состава.</td><td data-label="Порог и решение">Спад ≥0,5 в том же составе — ведущий предлагает независимое ретро.</td></tr><tr><td data-label="Сигнал">DORA · частота</td><td data-label="Как считаю">Число развёртываний в рабочей среде за спринт.</td><td data-label="Порог и решение">0 — техлид проверяет очередь приёмки.</td></tr><tr><td data-label="Сигнал">DORA · время изменения</td><td data-label="Как считаю">Медиана от фиксации кода до рабочей среды за спринт.</td><td data-label="Порог и решение">&gt;2 суток — техлид разбирает старейшее изменение.</td></tr><tr><td data-label="Сигнал">DORA · восстановление</td><td data-label="Как считаю">Время от неудачного развёртывания до восстановления, по каждому сбою.</td><td data-label="Порог и решение">&gt;4 ч — техлид проверяет путь отката.</td></tr><tr><td data-label="Сигнал">DORA · доля сбоев</td><td data-label="Как считаю">Развёртывания с немедленным вмешательством / все за 2 спринта.</td><td data-label="Порог и решение">&gt;10% — QA блокирует расширение, разбирает причины.</td></tr><tr><td data-label="Сигнал">DORA · доработки</td><td data-label="Как считаю">Внеплановые развёртывания из-за инцидентов / все за 2 спринта.</td><td data-label="Порог и решение">&gt;15% — техлид ставит исправление причины первым.</td></tr></tbody></table></div></details>
+            <p class="w5-next" data-reveal><b>Анонимность.</b> Форма без имён, учётных записей и свободного текста. Отчёт показывается только при ≥5 полных ответах в группе, без разрезов по ролям и без санкций; исходные ответы удаляются после подсчёта. В «Возврате» в месяце 5 всего пять человек, поэтому один пропуск скрывает отчёт, и тогда PM предлагает личный разговор.</p>
+            <p class="w9-sub" data-reveal>Контрольные точки CPO по месяцам</p>
+            <div class="w92-cps" data-reveal><div class="w92-cp"><b>м1</b><p>Снимок плана, журнал добавлений, разбор эпизодов M3 с выбранной гипотезой и первая анонимная волна.</p><small>При пробелах в журнале оставляю состав прежним. Не считаю тишину доказательством страха.</small></div><div class="w92-cp"><b>м2</b><p>Два спринта пилота и эпизод, который подтверждает выбранную причину.</p><small>Если журнал противоречит интервью, закрываю пилот и возвращаюсь к M3.</small></div><div class="w92-cp"><b>м3</b><p>Повтор с новым дежурным, два спринта выше порога и проверка качества.</p><small>При промахе продлеваю M6. Новички пока не выходят.</small></div><div class="w92-cp"><b>м4</b><p>Две размеченные очереди и пробная передача общего события. Наставники укладываются в лимит.</p><small>Если обе очереди ждут одного специалиста, сохраняю общий план и переношу волну.</small></div><div class="w92-cp"><b>м5</b><p>Счётчики ожидания по обеим командам, допуск QA, ранняя обратная связь новичков.</p><small>Откладываю последнюю волну при перегрузке. При повторных блокировках объединяю план.</small></div><div class="w92-cp"><b>м6</b><p>Две проверки каждой команды, доступные когорты R/N, нагрузка и решения ретро.</p><small>Если данные неполны, оставляю структуру пробной. При подтверждённой зависимости возвращаю общий план.</small></div></div>
+          </div>
+
+          <div class="w5-block">
+            <div class="w5-head" data-reveal><span class="w5-step">Шаг 8</span><span class="w5-kind">Сверх задания</span><span class="w9-pg">PDF · с. 3, 10</span><h3 class="w5-h">Связь с 9.1, источники и проверяемость</h3></div>
+            <p class="w5-p" data-reveal>Командные цифры 9.1 перенесены без изменений и сверяются скриптом: B1–B3 — 36, 32, 28 SP, Predictability 80, 65 и 50%, план / внеплан / потери 32·8·0, 26·12·2 и 20·16·4 человеко-дня. Каждая гипотеза и мера 9.1 получила место в структуре.</p>
+            <details class="w5-details" data-reveal><summary>Что из 9.1 определило схему и как меры M1–M6 работают при росте</summary><div class="w5-table-wrap"><table class="w5-table w5-cmp"><thead><tr><th scope="col">Что из 9.1</th><th scope="col">Что меняю в структуре</th></tr></thead><tbody><tr><td data-label="Что из 9.1">Процесс · H1 внеплан, H2 ожидание, H3 повторная работа</td><td data-label="Что меняю">Дежурный на входе, у каждой зависимости один адресат. QA участвует до начала разработки.</td></tr><tr><td data-label="Что из 9.1">Люди · H4 опасение возражать, H5 перегрузка, H6 забытые решения</td><td data-label="Что меняю">Сменный ведущий ретро, лимит на наставничество, видимый журнал решений.</td></tr><tr><td data-label="Что из 9.1">Измерение · H7 оценки, H8 работа без SP, H9 доступные дни</td><td data-label="Что меняю">До найма сверяю сопоставимые задачи и календарь. После разделения у каждой команды свой исходный план.</td></tr></tbody></table></div><div class="w5-table-wrap"><table class="w5-table w5-cmp"><thead><tr><th scope="col">Мера 9.1</th><th scope="col">Как применяю при росте</th></tr></thead><tbody><tr><td data-label="Мера 9.1"><b>M1 · Зафиксировать план</b></td><td data-label="При росте">PM сохраняет снимок. У каждого добавления есть дата, причина, решение и вытесненная задача либо отметка о резерве.</td></tr><tr><td data-label="Мера 9.1"><b>M2 · Сменить формат ретро</b></td><td data-label="При росте">Ведущий меняется каждый спринт. Сначала проверяем прошлые решения, затем собираем идеи анонимно. PM говорит последним.</td></tr><tr><td data-label="Мера 9.1"><b>M3 · Восстановить эпизоды</b></td><td data-label="При росте">PM сверяет историю одной задачи с рассказом участника. При расхождении оставляет причину открытой.</td></tr><tr><td data-label="Мера 9.1"><b>M4 · Единый вход при H1</b></td><td data-label="При росте">Дежурный принимает запросы в одну очередь. PM выбирает обмен. Аварии обслуживаем сразу.</td></tr><tr><td data-label="Мера 9.1"><b>M5 · Окно ответа при H2</b></td><td data-label="При росте">Владелец зависимости за рабочий день даёт ответ или срок. Для критической задачи ожидание продолжаем считать до решения.</td></tr><tr><td data-label="Мера 9.1"><b>M6 · Повторить проверку</b></td><td data-label="При росте">Новый дежурный повторяет практику. PM проверяет два спринта, приёмку, качество и нагрузку до следующего шага.</td></tr></tbody></table></div></details>
+            <p class="w9-sub" data-reveal>Опора: 8 источников, у каждого отмечена граница вывода</p>
+            <div class="w92-srcs" data-reveal><a class="w92-src" href="https://www.informit.com/store/mythical-man-month-essays-on-software-engineering-9780201835953" target="_blank" rel="noopener noreferrer"><b>И1</b><p>Брукс · 1975, издание 1995<small>§ 1, 3–4. Поэтапный вход и лимит времени наставника.</small></p></a><a class="w92-src" href="https://teamtopologies.com/book" target="_blank" rel="noopener noreferrer"><b>И2</b><p>Скелтон и Пайс · 2019<small>§ 1, 3. Полный набор ролей и проверка перегрузки.</small></p></a><a class="w92-src" href="https://www.melconway.com/Home/Committees_Paper.html" target="_blank" rel="noopener noreferrer"><b>И3</b><p>Конвей · 1968<small>§ 1–3. Граница общего события, один владелец его формата.</small></p></a><a class="w92-src" href="https://doi.org/10.1016/j.obhdp.2011.08.004" target="_blank" rel="noopener noreferrer"><b>И4</b><p>Мюллер · 2012<small>§ 3–4. Отдельный вопрос о доступности помощи.</small></p></a><a class="w92-src" href="https://doi.org/10.2307/2666999" target="_blank" rel="noopener noreferrer"><b>И5</b><p>Эдмондсон · 1999<small>§ 3–4. Безопасное обсуждение ошибок и опрос.</small></p></a><a class="w92-src" href="https://doi.org/10.1109/ICSE43902.2021.00063" target="_blank" rel="noopener noreferrer"><b>И6</b><p>Цзюй и соавторы · 2021<small>§ 3–4. Первые задачи с наставником и демонстрация самостоятельности.</small></p></a><a class="w92-src" href="https://doi.org/10.1145/3454122.3454124" target="_blank" rel="noopener noreferrer"><b>И7</b><p>Форсгрен и соавторы · 2021<small>§ 3–5. Совместное чтение продуктовых и командных сигналов.</small></p></a><a class="w92-src" href="https://dora.dev/guides/dora-metrics/" target="_blank" rel="noopener noreferrer"><b>И8</b><p>DORA · руководство по метрикам<small>§ 4–5. Общая проверка скорости и стабильности редактора.</small></p></a></div>
+            <p class="w9-sub" data-reveal>Конвейер проверки: каждая цифра пересчитывается</p>
+            <div class="w9-pipe" data-reveal><div class="w9-pipe-i"><code>figures.py</code><span>схема и график роста из CSV</span></div><span class="w9-pipe-arrow" aria-hidden="true">→</span><div class="w9-pipe-i"><code>build_documents.py</code><span>README → DOCX → PDF</span></div><span class="w9-pipe-arrow" aria-hidden="true">→</span><div class="w9-pipe-i"><code>check.py</code><span>PASS: состав, пары, матрица, сверка с 9.1, бюджет встреч, источники, README = DOCX = PDF</span></div></div>
+            <p class="w5-next" data-reveal><b>Честное ограничение.</b> Продукт, найм и сроки условные, B1–B3 — учебный ряд: по трём точкам нельзя отделить влияние найма от отпусков и сложности задач. Team Topologies и закон Конвея не задают оптимальный размер команды, а Мюллер 2012 — корреляционное исследование. Поэтому пороги проверяются в пилоте, а итог месяца 6 предварительный.</p>
+            <div class="w5-links" data-reveal>
+              <a href="https://github.com/memodlike/Mid-to-Senior-Product-Manager-AI-Powered/raw/main/Week9_medium_TeamStructure/Karimov_Muhamedzhan_Week9_TeamStructure.pdf" target="_blank" rel="noopener noreferrer" class="w5-btn" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Скачать PDF · 10 страниц</a>
+              <a href="https://github.com/memodlike/Mid-to-Senior-Product-Manager-AI-Powered/tree/main/Week9_medium_TeamStructure" target="_blank" rel="noopener noreferrer" class="w5-btn"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>Папка на GitHub</a>
+              <a href="https://github.com/memodlike/Mid-to-Senior-Product-Manager-AI-Powered/blob/main/Week9_medium_TeamStructure/research.md" target="_blank" rel="noopener noreferrer" class="w5-btn">Обзор 8 источников</a>
+              <a href="https://github.com/memodlike/Mid-to-Senior-Product-Manager-AI-Powered/blob/main/Week9_medium_TeamStructure/decisions.csv" target="_blank" rel="noopener noreferrer" class="w5-btn">Матрица решений в CSV</a>
+              <a href="https://github.com/memodlike/Mid-to-Senior-Product-Manager-AI-Powered/blob/main/Week9_medium_TeamStructure/verification.txt" target="_blank" rel="noopener noreferrer" class="w5-btn">Протокол проверки</a>
+              <a href="#w9-l1" class="w5-btn">Решение 9.1</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+<script>
+  (function () {
+    var sec = document.getElementById('w9-l2');
+    if (!sec) return;
+    var tip = sec.querySelector('.w9-tip'), txt = tip.firstChild;
+    function show(t) {
+      var r = t.getBoundingClientRect();
+      txt.data = t.getAttribute('data-tip');
+      tip.hidden = false;
+      var w = tip.offsetWidth, x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
+      var y = r.top - tip.offsetHeight - 8; if (y < 8) y = r.bottom + 8;
+      tip.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
+    }
+    function on(e) { var t = e.target.closest && e.target.closest('[data-tip]'); if (t && sec.contains(t)) show(t); else tip.hidden = true; }
+    sec.addEventListener('pointerover', on);
+    sec.addEventListener('focusin', on);
+    sec.addEventListener('pointerleave', function () { tip.hidden = true; });
+    window.addEventListener('scroll', function () { tip.hidden = true; }, { passive: true });
+  })();
+</script>
+    </section>
+
     <!-- ==================================================================
          РЕШЕНИЕ: НЕДЕЛЯ 9 L1 (Velocity падает, ретро молчит — Jabu)
          ================================================================== -->
@@ -9854,9 +10199,10 @@
           end: "2026-12-13",
           block: "delivery",
           hasWork: true,
-          targetId: "w9-l1",
+          targetId: "w9-l2",
           tasks: [
-            { level: 1, id: "w9-l1", title: "Jabu: velocity падает, ретро молчит" }
+            { level: 1, id: "w9-l1", title: "Jabu: velocity падает, ретро молчит" },
+            { level: 2, id: "w9-l2", title: "Команда 7 → 13: схема, роли, риски, практики" }
           ]
         },
         { num: 10, title: "Team Management as a CPO Part 2", dates: "14–20 дек 2026", start: "2026-12-14", end: "2026-12-20", block: "delivery", hasWork: false },
@@ -10269,7 +10615,10 @@
         revealActiveSolution();
 
         let activeEl = null;
-        if (canonical === 'w9-l1') {
+        if (canonical === 'w9-l2') {
+          currentActiveCaption = formatActiveCaption('Неделя 9 L2 (команда из 9.1 растёт с 7 до 13 человек)', 'Статус: готово к сдаче');
+          activeEl = document.querySelector('.week-tick[data-task-id="w9-l2"]') || document.querySelector('.week-tick[data-week-num="9"]');
+        } else if (canonical === 'w9-l1') {
           currentActiveCaption = formatActiveCaption('Неделя 9 L1 (Jabu: velocity падает, ретро молчит)', 'Статус: готово к сдаче');
           activeEl = document.querySelector('.week-tick[data-task-id="w9-l1"]') || document.querySelector('.week-tick[data-week-num="9"]');
         } else if (canonical === 'w8-l3') {
@@ -11700,8 +12049,13 @@ document.querySelectorAll(
   const SCENES = {
     hero: [
       [tile('RFM-матрица', '', 'Давность × частота × сумма') + '', 'l', 6, .6, 170, 0, rfmGrid],
-      [phone('<div>Портфолио</div><div class="mx-row on">Неделя 9 · velocity и ретро (9.1)</div><div class="mx-row on">Неделя 8 · Impact/Effort (8.3)</div><div class="mx-row on">Неделя 7 · Jira Discovery (7.1–7.2)</div><div class="mx-row on">Неделя 6 · граф работ (6.3)</div><div class="mx-row on">Неделя 5 · JTBD (5.1–5.2)</div><div class="mx-row on">Неделя 4 · FinanceApp (4.3)</div><div class="mx-row on">Неделя 3 · BookLover (3.1)</div><div class="mx-row on">Неделя 3 · ProjectPro (3.2)</div><div class="mx-row on">Неделя 2 · бюджет (2.3)</div><div class="mx-row on">Неделя 1 · RFM, удержание (1.1, 1.2)</div><div class="mx-row">Кейс · Claims</div>'), 'r', 34, 1, 150, 0],
+      [phone('<div>Портфолио</div><div class="mx-row on">Неделя 9 · команда 7 → 13 (9.2)</div><div class="mx-row on">Неделя 9 · velocity и ретро (9.1)</div><div class="mx-row on">Неделя 8 · Impact/Effort (8.3)</div><div class="mx-row on">Неделя 7 · Jira Discovery (7.1–7.2)</div><div class="mx-row on">Неделя 6 · граф работ (6.3)</div><div class="mx-row on">Неделя 5 · JTBD (5.1–5.2)</div><div class="mx-row on">Неделя 4 · FinanceApp (4.3)</div><div class="mx-row on">Неделя 3 · BookLover (3.1)</div><div class="mx-row on">Неделя 3 · ProjectPro (3.2)</div><div class="mx-row on">Неделя 2 · бюджет (2.3)</div><div class="mx-row on">Неделя 1 · RFM, удержание (1.1, 1.2)</div><div class="mx-row">Кейс · Claims</div>'), 'r', 34, 1, 150, 0],
       [tile('Сейчас', 'Неделя 9', '7 – 13 декабря'), 'l', 70, .4, 140, 1]
+    ],
+    team: [
+      [tile('Команда', '7 → 13', 'две команды · три волны по двое'), 'r', 16, .5, 170, 0],
+      [phone('<div>Кто решает</div><div class="mx-row on">Приоритет · PM</div><div class="mx-row on">Способ · техлид</div><div class="mx-row on">Допуск · QA</div><div class="mx-row on">Волна найма · CPO</div><div class="mx-row warn">Встречи ≤ 10%</div>'), 'r', 44, 1, 150, 1],
+      [tile('Риски роста', '9', 'три — ситуации 9.1'), 'l', 60, .35, 170, 1]
     ],
     velocity: [
       [tile('Predictability', '65% → 80%+', 'два спринта подряд'), 'r', 16, .5, 170, 0],
